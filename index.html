@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Новогодняя викторина — Банк 1 500 ₽ (ТВ-версия)</title>
+  <title>Новогодний сторублионнер — Банк 1 500 ₽ (ТВ-версия)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -33,11 +33,12 @@
         radial-gradient(circle at 50% 0%, #17493c 0%, var(--bg-top) 55%, var(--bg-bottom) 100%);
       color: var(--text);
       min-height: 100vh;
-      /* Безопасные ТВ-отступы (Overscan safe area) для TCL 55C6K */
-      padding: 36px 48px 44px;
+      /* Центрирование по вертикали и горизонтали + безопасные ТВ-отступы */
+      padding: 28px 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       position: relative;
       overflow-x: hidden;
     }
@@ -58,7 +59,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 20px;
+      height: 22px;
       display: flex;
       justify-content: space-around;
       pointer-events: none;
@@ -66,8 +67,8 @@
     }
 
     .bulb {
-      width: 14px;
-      height: 18px;
+      width: 15px;
+      height: 19px;
       border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
       margin-top: 2px;
       animation: glow 1.8s infinite alternate;
@@ -106,14 +107,17 @@
 
     .container {
       width: 100%;
-      max-width: 1440px;
+      max-width: 1640px;
       position: relative;
       z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     header {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .festive-badge {
@@ -121,19 +125,19 @@
       background: linear-gradient(90deg, var(--ruby-dark), var(--ruby), var(--ruby-dark));
       border: 1.5px solid var(--gold);
       color: var(--gold-bright);
-      padding: 6px 22px;
+      padding: 7px 26px;
       border-radius: 999px;
-      font-size: 0.92rem;
+      font-size: 1rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       box-shadow: 0 4px 16px rgba(158, 27, 36, 0.45);
     }
 
     header h1 {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 2.9rem;
+      font-size: 3.4rem;
       font-weight: 700;
       color: var(--gold-bright);
       text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
@@ -143,7 +147,7 @@
 
     header p {
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 600;
     }
 
@@ -151,15 +155,15 @@
     .scoreboard {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      margin-bottom: 22px;
+      gap: 22px;
+      margin-bottom: 26px;
     }
 
     .score-box {
       background: var(--surface);
       border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 18px;
+      border-radius: 20px;
+      padding: 18px 20px;
       text-align: center;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
       transition: transform 0.15s ease;
@@ -178,26 +182,26 @@
       border-radius: 8px;
       color: var(--text);
       font-family: inherit;
-      font-size: 1.08rem;
+      font-size: 1.2rem;
       font-weight: 700;
       text-align: center;
       width: 95%;
       margin-bottom: 8px;
-      padding: 4px 6px;
+      padding: 5px 8px;
       transition: transform 0.15s ease;
     }
 
     .score-box .label {
-      font-size: 0.95rem;
+      font-size: 1.05rem;
       color: var(--gold-bright);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       font-weight: 800;
     }
 
     .score-box .money {
-      font-size: 2rem;
+      font-size: 2.35rem;
       font-weight: 800;
       color: #fff;
     }
@@ -211,21 +215,21 @@
     .tours-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       justify-content: center;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .tour-btn {
       background: var(--surface);
       color: var(--muted);
       border: 2px solid var(--border);
-      padding: 13px 22px;
-      border-radius: 14px;
+      padding: 15px 26px;
+      border-radius: 16px;
       cursor: pointer;
       font-family: inherit;
       font-weight: 700;
-      font-size: 1.04rem;
+      font-size: 1.15rem;
       transition: transform 0.15s ease, background 0.2s, border-color 0.2s;
     }
 
@@ -254,12 +258,12 @@
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-      margin-bottom: 24px;
+      gap: 30px;
+      margin-bottom: 28px;
     }
 
     @media (max-width: 960px) {
-      body { padding: 20px; }
+      body { padding: 20px; justify-content: flex-start; }
       .scoreboard { grid-template-columns: repeat(2, 1fr); }
       .cards-grid { grid-template-columns: 1fr; }
     }
@@ -268,12 +272,12 @@
       .scoreboard { grid-template-columns: 1fr; }
     }
 
-    /* Праздничная карточка (кнопка для удобного фокуса с пульта) */
+    /* Праздничная карточка (увеличена для ТВ) */
     .game-card {
       width: 100%;
-      height: 360px;
-      border-radius: 24px;
-      padding: 26px;
+      height: 430px;
+      border-radius: 26px;
+      padding: 30px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -294,9 +298,9 @@
     .game-card::before {
       content: "";
       position: absolute;
-      inset: 10px;
+      inset: 12px;
       border: 1.5px dashed rgba(246, 201, 89, 0.45);
-      border-radius: 16px;
+      border-radius: 18px;
       pointer-events: none;
     }
 
@@ -317,45 +321,45 @@
     }
 
     .card-ornament {
-      font-size: 2.8rem;
-      margin-bottom: 10px;
+      font-size: 3.4rem;
+      margin-bottom: 12px;
       filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
     }
 
     .card-number {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 3rem;
+      font-size: 3.5rem;
       font-weight: 700;
       color: var(--gold-bright);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .card-prize {
       background: linear-gradient(135deg, var(--ruby), var(--ruby-dark));
       border: 1.5px solid var(--gold);
       color: var(--gold-bright);
-      padding: 8px 22px;
+      padding: 10px 26px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.25rem;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     .card-hint {
-      margin-top: 18px;
-      font-size: 0.98rem;
+      margin-top: 22px;
+      font-size: 1.1rem;
       color: #efe5d1;
       font-weight: 600;
     }
 
     .card-done-label {
-      margin-top: 16px;
-      padding: 9px 18px;
-      border-radius: 12px;
+      margin-top: 20px;
+      padding: 11px 22px;
+      border-radius: 14px;
       background: rgba(0, 0, 0, 0.4);
       border: 1.5px solid rgba(246, 201, 89, 0.5);
       color: var(--gold-bright);
-      font-size: 0.98rem;
+      font-size: 1.1rem;
       font-weight: 700;
     }
 
@@ -364,21 +368,21 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 22px;
+      gap: 28px;
       background: rgba(7, 25, 20, 0.85);
       border: 1px solid rgba(246, 201, 89, 0.28);
-      border-radius: 14px;
-      padding: 10px 22px;
-      font-size: 0.92rem;
+      border-radius: 16px;
+      padding: 13px 28px;
+      font-size: 1.05rem;
       color: var(--muted);
     }
 
     .tv-remote-bar span strong {
       color: var(--gold-bright);
       background: rgba(246, 201, 89, 0.14);
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 6px;
-      margin-right: 4px;
+      margin-right: 6px;
     }
 
     /* Крупное модальное окно по центру при нажатии на карточку */
@@ -406,13 +410,13 @@
 
     .modal-card {
       width: 100%;
-      max-width: 960px;
+      max-width: 1080px;
       background:
         radial-gradient(circle at top, rgba(158, 27, 36, 0.42), transparent 55%),
         linear-gradient(165deg, #153e33 0%, #0b221c 100%);
       border: 3px solid var(--gold);
-      border-radius: 28px;
-      padding: 36px 42px;
+      border-radius: 30px;
+      padding: 40px 48px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 45px rgba(246, 201, 89, 0.22);
       position: relative;
       animation: popIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.1);
@@ -432,11 +436,11 @@
       gap: 12px;
       border-bottom: 1.5px solid rgba(246, 201, 89, 0.35);
       padding-bottom: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .modal-meta {
-      font-size: 1.12rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--gold-bright);
     }
@@ -445,10 +449,10 @@
       background: rgba(255, 255, 255, 0.12);
       border: 1.5px solid rgba(246, 201, 89, 0.5);
       color: var(--text);
-      padding: 8px 16px;
+      padding: 10px 18px;
       border-radius: 12px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s ease;
@@ -463,9 +467,9 @@
     .modal-timer-box {
       background: rgba(0, 0, 0, 0.38);
       border: 1.5px solid rgba(246, 201, 89, 0.4);
-      border-radius: 16px;
-      padding: 14px 22px;
-      margin-bottom: 24px;
+      border-radius: 18px;
+      padding: 16px 26px;
+      margin-bottom: 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -474,13 +478,13 @@
     }
 
     .timer-status {
-      font-size: 1.12rem;
+      font-size: 1.25rem;
       font-weight: 600;
       color: #f3e8d2;
     }
 
     .timer-display {
-      font-size: 2.4rem;
+      font-size: 2.75rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--green);
@@ -502,17 +506,17 @@
 
     /* Крупный текст вопроса для чтения с дивана */
     .modal-question {
-      font-size: 1.95rem;
+      font-size: 2.25rem;
       line-height: 1.42;
       font-weight: 700;
       color: #fffdf7;
       text-align: center;
-      margin: 14px 0 26px;
+      margin: 16px 0 28px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
     @media (max-width: 720px) {
-      .modal-question { font-size: 1.35rem; }
+      .modal-question { font-size: 1.4rem; }
       .modal-card { padding: 24px 18px; }
     }
 
@@ -520,11 +524,11 @@
       background: rgba(8, 28, 22, 0.9);
       border: 1.5px solid rgba(52, 211, 153, 0.55);
       border-radius: 16px;
-      padding: 16px 20px;
-      font-size: 1.2rem;
+      padding: 18px 22px;
+      font-size: 1.3rem;
       line-height: 1.45;
       color: #a7f3d0;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       display: none;
     }
 
@@ -535,13 +539,13 @@
     .modal-actions {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .players-btns {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 14px;
     }
 
     @media (max-width: 720px) {
@@ -550,10 +554,10 @@
 
     .btn {
       border: none;
-      border-radius: 14px;
-      padding: 15px 18px;
+      border-radius: 16px;
+      padding: 17px 20px;
       font-family: inherit;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s ease, filter 0.15s;
@@ -580,12 +584,12 @@
 
     .modal-result-banner {
       text-align: center;
-      padding: 16px;
-      border-radius: 14px;
+      padding: 18px;
+      border-radius: 16px;
       background: rgba(246, 201, 89, 0.2);
       border: 1.5px solid var(--gold);
       color: var(--gold-bright);
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       font-weight: 800;
     }
 
@@ -595,10 +599,10 @@
         radial-gradient(circle at top, rgba(246, 201, 89, 0.22), transparent 65%),
         linear-gradient(155deg, var(--ruby) 0%, var(--ruby-dark) 100%);
       border: 3px solid var(--gold-bright);
-      border-radius: 24px;
-      padding: 32px 28px;
+      border-radius: 26px;
+      padding: 36px 32px;
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
       display: none;
     }
@@ -610,25 +614,25 @@
     .final-banner h2 {
       font-family: "Cormorant Garamond", Georgia, serif;
       color: var(--gold-bright);
-      font-size: 2.4rem;
+      font-size: 2.6rem;
       margin-bottom: 12px;
     }
 
     .final-banner p {
-      font-size: 1.18rem;
+      font-size: 1.28rem;
       line-height: 1.5;
       color: #fff8eb;
     }
 
     .reset-btn {
-      margin-top: 20px;
+      margin-top: 22px;
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #2b1804;
-      padding: 14px 28px;
+      padding: 16px 32px;
       border: none;
-      border-radius: 14px;
+      border-radius: 16px;
       font-family: inherit;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.15s ease;
@@ -644,7 +648,7 @@
   <div class="container">
     <header>
       <div class="festive-badge">❄️ С Новым Годом! • Интеллектуальная игра ❄️</div>
-      <h1>🎄 Новогодняя битва умов</h1>
+      <h1>🎄 Новогодний сторублионнер</h1>
       <p>Выбирайте карточку • Верный ответ = +100 ₽ • Остаток банка забирает победитель</p>
     </header>
 
@@ -911,7 +915,6 @@
 
       document.getElementById("questionModal").classList.add("open");
 
-      // Переводим фокус пульта сразу на кнопку "Показать ответ ведущему"
       setTimeout(() => {
         const revealBtn = document.getElementById("btnRevealAnswer");
         if (revealBtn) {
@@ -942,7 +945,6 @@
       activeCardIdx = null;
       document.getElementById("questionModal").classList.remove("open");
 
-      // Возвращаем фокус пульта на закрытую карточку
       if (prevIdx !== null) {
         setTimeout(() => {
           const cardBtn = document.getElementById(`card-btn-${prevIdx}`);
@@ -997,7 +999,6 @@
       renderModalContent();
       checkGameEnd();
 
-      // Ставим фокус на кнопку возврата к карточкам, чтобы легко закрыть окно кнопкой OK на пульте
       setTimeout(() => {
         const backBtn = document.getElementById("btnBackToCards");
         if (backBtn) backBtn.focus();
@@ -1157,7 +1158,6 @@
       }, 40);
     }
 
-    /* Пространственная навигация для пульта телевизора (стрелки + Назад/Escape) */
     function getFocusableElements() {
       const modalOpen = document.getElementById("questionModal").classList.contains("open");
       const root = modalOpen ? document.getElementById("questionModal") : document.querySelector(".container");
@@ -1231,10 +1231,9 @@
     document.addEventListener("keydown", (e) => {
       const modalOpen = document.getElementById("questionModal").classList.contains("open");
 
-      // Закрытие карточки кнопкой Назад / Escape на пульте
       if (e.key === "Escape" || e.key === "Backspace" || e.key === "BrowserBack") {
         if (document.activeElement && document.activeElement.tagName === "INPUT") {
-          return; // В поле ввода имени Backspace стирает символы
+          return;
         }
         if (modalOpen) {
           e.preventDefault();
@@ -1243,9 +1242,7 @@
         return;
       }
 
-      // Навигация стрелками пульта
       if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
-        // Если курсор внутри текстового поля имени, стрелки влево/вправо двигают каретку текста
         if (document.activeElement && document.activeElement.tagName === "INPUT" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
           return;
         }
@@ -1271,7 +1268,6 @@
     renderNav();
     renderCards();
 
-    // Начальный фокус при загрузке на первую карточку
     window.addEventListener("DOMContentLoaded", () => {
       const firstCard = document.getElementById("card-btn-0");
       if (firstCard) firstCard.focus();
