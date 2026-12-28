@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новогодняя викторина — Банк 1 500 ₽</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #071d18;
+      --bg-bottom: #0d2b24;
+      --surface: rgba(14, 43, 36, 0.88);
+      --ruby: #9e1b24;
+      --ruby-dark: #6b0f16;
+      --gold: #f6c959;
+      --gold-bright: #ffe28a;
+      --gold-soft: rgba(246, 201, 89, 0.16);
+      --pine: #164a3d;
+      --green: #34d399;
+      --accent: #ff5c6c;
+      --text: #fdf8ee;
+      --muted: #cbbba0;
+      --border: rgba(246, 201, 89, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, #17493c 0%, var(--bg-top) 55%, var(--bg-bottom) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Новогодняя гирлянда сверху */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 18px;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .bulb {
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin-top: 2px;
+      animation: glow 1.8s infinite alternate;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ff4d5a; box-shadow: 0 0 12px #ff4d5a; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd15c; box-shadow: 0 0 12px #ffd15c; animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #4ade80; box-shadow: 0 0 12px #4ade80; animation-delay: 1.35s; }
+
+    @keyframes glow {
+      from { opacity: 0.45; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Снежинки на фоне */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.55);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .festive-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--ruby-dark), var(--ruby), var(--ruby-dark));
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 5px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 16px rgba(158, 27, 36, 0.45);
+    }
+
+    header h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.55rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Панель счета и банка (4 колонки: 3 игрока + Банк) */
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .score-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(6px);
+    }
+
+    .score-box.bank {
+      border: 2px solid var(--gold);
+      background: linear-gradient(160deg, var(--ruby) 0%, var(--ruby-dark) 100%);
+      box-shadow: 0 8px 28px rgba(158, 27, 36, 0.45);
+    }
+
+    .score-box input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed rgba(246, 201, 89, 0.5);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+      width: 92%;
+      margin-bottom: 6px;
+      padding-bottom: 2px;
+      outline: none;
+    }
+
+    .score-box input:focus {
+      border-bottom-color: var(--gold-bright);
+    }
+
+    .score-box .label {
+      font-size: 0.84rem;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .score-box .money {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .score-box.bank .money {
+      color: var(--gold-bright);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Вкладки туров */
+    .tours-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tour-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+
+    .tour-btn:hover {
+      border-color: var(--gold);
+      color: var(--text);
+    }
+
+    .tour-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #2b1804;
+      border-color: var(--gold-bright);
+      box-shadow: 0 4px 16px rgba(246, 201, 89, 0.35);
+    }
+
+    .tour-btn.completed {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .tour-btn.active.completed {
+      color: #2b1804;
+    }
+
+    /* Сетка карточек */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 900px) {
+      .scoreboard {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .scoreboard {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Праздничная закрытая/открытая карточка на столе */
+    .game-card {
+      height: 330px;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      background:
+        radial-gradient(circle at top right, rgba(246, 201, 89, 0.16), transparent 60%),
+        linear-gradient(155deg, #16483b 0%, #0b261f 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px dashed rgba(246, 201, 89, 0.42);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 20px 40px rgba(246, 201, 89, 0.22);
+      border-color: var(--gold-bright);
+    }
+
+    .game-card.opened {
+      background:
+        radial-gradient(circle at top, rgba(158, 27, 36, 0.35), transparent 65%),
+        linear-gradient(155deg, #1b3a32 0%, #10241f 100%);
+    }
+
+    .game-card.done {
+      opacity: 0.85;
+      border-color: rgba(246, 201, 89, 0.45);
+    }
+
+    .card-ornament {
+      font-size: 2.3rem;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
+    }
+
+    .card-number {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .card-prize {
+      background: linear-gradient(135deg, var(--ruby), var(--ruby-dark));
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-hint {
+      margin-top: 16px;
+      font-size: 0.86rem;
+      color: #e2d8c3;
+      font-weight: 600;
+    }
+
+    .card-done-label {
+      margin-top: 14px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(246, 201, 89, 0.4);
+      color: var(--gold-bright);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Крупное модальное окно по центру при нажатии на карточку */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 14, 11, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 780px;
+      background:
+        radial-gradient(circle at top, rgba(158, 27, 36, 0.38), transparent 55%),
+        linear-gradient(165deg, #153e33 0%, #0b221c 100%);
+      border: 2.5px solid var(--gold);
+      border-radius: 26px;
+      padding: 32px 34px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7), 0 0 40px rgba(246, 201, 89, 0.18);
+      position: relative;
+      animation: popIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.86) translateY(16px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(246, 201, 89, 0.3);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .modal-meta {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(246, 201, 89, 0.4);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--ruby);
+      border-color: var(--gold);
+    }
+
+    /* Таймер внутри крупного окна */
+    .modal-timer-box {
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(246, 201, 89, 0.35);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timer-status {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #f3e8d2;
+    }
+
+    .timer-display {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--green);
+    }
+
+    .timer-display.prep {
+      color: var(--gold-bright);
+    }
+
+    .timer-display.danger {
+      color: var(--accent);
+      animation: pulse 0.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* Крупный текст вопроса по центру */
+    .modal-question {
+      font-size: 1.55rem;
+      line-height: 1.45;
+      font-weight: 700;
+      color: #fffdf7;
+      text-align: center;
+      margin: 12px 0 22px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 600px) {
+      .modal-question {
+        font-size: 1.25rem;
+      }
+      .modal-card {
+        padding: 22px 18px;
+      }
+    }
+
+    .modal-answer {
+      background: rgba(8, 28, 22, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: #a7f3d0;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .modal-answer.visible {
+      display: block;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .players-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .players-btns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    .btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-reveal {
+      background: rgba(246, 201, 89, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .btn-p1 { background: #2563eb; color: #fff; }
+    .btn-p2 { background: #db2777; color: #fff; }
+    .btn-p3 { background: #7c3aed; color: #fff; }
+    .btn-fail {
+      background: linear-gradient(135deg, var(--ruby), var(--ruby-dark));
+      color: #ffe4e6;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .modal-result-banner {
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(246, 201, 89, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    /* Финальный экран */
+    .final-banner {
+      background:
+        radial-gradient(circle at top, rgba(246, 201, 89, 0.2), transparent 65%),
+        linear-gradient(155deg, var(--ruby) 0%, var(--ruby-dark) 100%);
+      border: 2.5px solid var(--gold-bright);
+      border-radius: 22px;
+      padding: 30px 24px;
+      text-align: center;
+      margin-top: 12px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      display: none;
+    }
+
+    .final-banner.visible {
+      display: block;
+    }
+
+    .final-banner h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      color: var(--gold-bright);
+      font-size: 2.1rem;
+      margin-bottom: 10px;
+    }
+
+    .final-banner p {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: #fff8eb;
+    }
+
+    .reset-btn {
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #2b1804;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Новогодняя гирлянда -->
+  <div class="garland" id="garland"></div>
+  <!-- Снегопад -->
+  <div class="snow-layer" id="snowLayer"></div>
+
+  <div class="container">
+    <header>
+      <div class="festive-badge">❄️ С Новым Годом! • Школьная программа 8 класса ❄️</div>
+      <h1>🎄 Новогодняя битва умов</h1>
+      <p>Выбирайте карточку • Верный ответ = +100 ₽ • Остаток банка забирает победитель</p>
+    </header>
+
+    <div class="scoreboard">
+      <div class="score-box">
+        <input type="text" id="p1Name" value="Игрок 1 (10 класс)" aria-label="Имя первого игрока" />
+        <div class="money" id="p1Score">0 ₽</div>
+      </div>
+      <div class="score-box">
+        <input type="text" id="p2Name" value="Игрок 2 (8 класс)" aria-label="Имя второго игрока" />
+        <div class="money" id="p2Score">0 ₽</div>
+      </div>
+      <div class="score-box">
+        <input type="text" id="p3Name" value="Игрок 3 (8 класс)" aria-label="Имя третьего игрока" />
+        <div class="money" id="p3Score">0 ₽</div>
+      </div>
+      <div class="score-box bank">
+        <div class="label">🎁 Новогодний банк</div>
+        <div class="money" id="bankScore">1 500 ₽</div>
+      </div>
+    </div>
+
+    <div class="tours-nav" id="toursNav"></div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <div class="final-banner" id="finalBanner">
+      <h2 id="winnerTitle">🏆 Итоги игры</h2>
+      <p id="winnerDetails"></p>
+      <button class="reset-btn" onclick="resetGame()">Сыграть ещё раз</button>
+    </div>
+  </div>
+
+  <!-- Крупное модальное окно вопроса по центру -->
+  <div class="modal-backdrop" id="questionModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-meta" id="modalMeta">Тур 1 • Карточка №1 • 100 ₽</div>
+        <button class="modal-close" onclick="closeModal()" title="Закрыть окно">✕</button>
+      </div>
+
+      <div class="modal-timer-box">
+        <div class="timer-status" id="timerStatus">Время на размышление пошло:</div>
+        <div class="timer-display" id="timerDisplay">00:30</div>
+      </div>
+
+      <div class="modal-question" id="modalQuestionText"></div>
+
+      <div class="modal-answer" id="modalAnswerBox"></div>
+
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script>
+    const TOURS = [
+      {
+        title: "Тур 1: Русский язык",
+        ornament: "📜",
+        isSpeedRound: false,
+        cards: [
+          {
+            q: "Как правильно сказать: «у обоих сестёр» или «у обеих сестёр»?",
+            a: "«У обеих сестёр» (с существительными женского рода употребляется собирательное числительное обеих)."
+          },
+          {
+            q: "Какой знак препинания ставится между подлежащим и сказуемым, выраженными существительными в именительном падеже (например: «Москва — столица России»)?",
+            a: "Тире."
+          },
+          {
+            q: "Как называются слова или фразы, которые одинаково читаются слева направо и справа налево (например: «Тонет енот»)?",
+            a: "Палиндромы."
+          }
+        ]
+      },
+      {
+        title: "Тур 2: Биология",
+        ornament: "🌿",
+        isSpeedRound: false,
+        cards: [
+          {
+            q: "Какой орган в организме человека отвечает за непрерывное перекачивание крови по сосудам?",
+            a: "Сердце."
+          },
+          {
+            q: "Какая биологическая наука изучает строение и функции клеток живых организмов?",
+            a: "Цитология."
+          },
+          {
+            q: "Какой зеленый пигмент в листьях растений улавливает солнечный свет и необходим для фотосинтеза?",
+            a: "Хлорофилл."
+          }
+        ]
+      },
+      {
+        title: "Тур 3: Химия",
+        ornament: "⚗️",
+        isSpeedRound: false,
+        cards: [
+          {
+            q: "Какая кислота вырабатывается в желудке человека и помогает переваривать пищу (формула HCl)?",
+            a: "Соляная кислота."
+          },
+          {
+            q: "Какой газ выделяется растениями на свету в процессе фотосинтеза и необходим людям для дыхания?",
+            a: "Кислород (O₂)."
+          },
+          {
+            q: "Как называется самое распространенное на Земле вещество с химической формулой H₂O?",
+            a: "Вода (оксид водорода)."
+          }
+        ]
+      },
+      {
+        title: "Тур 4: История",
+        ornament: "👑",
+        isSpeedRound: false,
+        cards: [
+          {
+            q: "На льду какого озера в 1242 году произошло Ледовое побоище под предводительством Александра Невского?",
+            a: "Чудское озеро."
+          },
+          {
+            q: "Какое имя при рождении носила российская императрица Екатерина II до принятия православия?",
+            a: "София Августа Фредерика (Ангальт-Цербстская)."
+          },
+          {
+            q: "В каком городе в 1703 году Пётр I заложил Петропавловскую крепость, ставшую началом новой столицы?",
+            a: "Санкт-Петербург."
+          }
+        ]
+      },
+      {
+        title: "Тур 5: География (на время)",
+        ornament: "🌍",
+        isSpeedRound: true,
+        cards: [
+          {
+            q: "За 1 минуту назовите 10 столиц любых государств мира!",
+            a: "Примеры: Москва, Минск, Астана, Пекин, Токио, Париж, Берлин, Рим, Мадрид, Лондон, Вашингтон, Каир, Канберра. (Нью-Йорк, Стамбул и Сидней — не столицы!)"
+          },
+          {
+            q: "За 1 минуту назовите 10 стран мира на букву «К»!",
+            a: "Примеры: Казахстан, Китай, Канада, Куба, Кипр, Киргизия, Кения, Катар, Камбоджа, Камерун, Колумбия, Коста-Рика, Кувейт."
+          },
+          {
+            q: "За 1 минуту назовите 10 рек России!",
+            a: "Примеры: Волга, Обь, Енисей, Лена, Амур, Иртыш, Дон, Кама, Ока, Печора, Северная Двина, Урал, Ангара, Нева, Москва, Кубань. (Байкал — это озеро!)"
+          }
+        ]
+      }
+    ];
+
+    let currentTour = 0;
+    let activeCardIdx = null;
+    let p1Money = 0;
+    let p2Money = 0;
+    let p3Money = 0;
+    let bankMoney = 1500;
+    let timerInterval = null;
+
+    // Состояние каждой карточки
+    let state = TOURS.map(t => t.cards.map(() => ({ opened: false, status: null, showAnswer: false })));
+
+    // Генерация гирлянды и снежинок
+    function initDecorations() {
+      const garland = document.getElementById("garland");
+      for (let i = 0; i < 28; i++) {
+        const bulb = document.createElement("div");
+        bulb.className = "bulb";
+        garland.appendChild(bulb);
+      }
+
+      const snowLayer = document.getElementById("snowLayer");
+      const flakes = ["❄", "❅", "❆", "•"];
+      for (let i = 0; i < 36; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = flakes[i % flakes.length];
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.fontSize = (10 + Math.random() * 14) + "px";
+        flake.style.animationDuration = (7 + Math.random() * 10) + "s";
+        flake.style.animationDelay = (-Math.random() * 12) + "s";
+        snowLayer.appendChild(flake);
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startNormalTimer() {
+      stopTimer();
+      let sec = 30;
+      const statusEl = document.getElementById("timerStatus");
+      const displayEl = document.getElementById("timerDisplay");
+      displayEl.className = "timer-display";
+      statusEl.textContent = "⏳ Время на размышление пошло:";
+      displayEl.textContent = "00:30";
+
+      timerInterval = setInterval(() => {
+        sec--;
+        displayEl.textContent = `00:${sec < 10 ? "0" + sec : sec}`;
+        if (sec <= 5 && sec > 0) displayEl.classList.add("danger");
+        if (sec <= 0) {
+          stopTimer();
+          statusEl.textContent = "⏰ Время вышло!";
+          displayEl.textContent = "00:00";
+        }
+      }, 1000);
+    }
+
+    function startSpeedRoundTimer() {
+      stopTimer();
+      let prep = 5;
+      const statusEl = document.getElementById("timerStatus");
+      const displayEl = document.getElementById("timerDisplay");
+
+      displayEl.className = "timer-display prep";
+      statusEl.textContent = "📖 Читаем задание! Старт минутного таймера через...";
+      displayEl.textContent = `${prep} сек`;
+
+      timerInterval = setInterval(() => {
+        prep--;
+        if (prep > 0) {
+          displayEl.textContent = `${prep} сек`;
+        } else {
+          clearInterval(timerInterval);
+          let sec = 60;
+          displayEl.className = "timer-display";
+          statusEl.textContent = "🔥 Время пошло! Называйте 10 вариантов:";
+          displayEl.textContent = "01:00";
+
+          timerInterval = setInterval(() => {
+            sec--;
+            displayEl.textContent = `00:${sec < 10 ? "0" + sec : sec}`;
+            if (sec <= 10 && sec > 0) displayEl.classList.add("danger");
+            if (sec <= 0) {
+              stopTimer();
+              statusEl.textContent = "⏰ Стоп! 1 минута истекла!";
+              displayEl.textContent = "00:00";
+            }
+          }, 1000);
+        }
+      }, 1000);
+    }
+
+    function openQuestionModal(cardIdx) {
+      activeCardIdx = cardIdx;
+      const tour = TOURS[currentTour];
+      const st = state[currentTour][cardIdx];
+      const isFirstOpen = !st.opened;
+
+      st.opened = true;
+      renderCards();
+      renderModalContent();
+
+      document.getElementById("questionModal").classList.add("open");
+
+      if (st.status !== null) {
+        stopTimer();
+        document.getElementById("timerStatus").textContent = "✅ Карточка уже разыграна";
+        document.getElementById("timerDisplay").className = "timer-display";
+        document.getElementById("timerDisplay").textContent = "Готово";
+      } else if (isFirstOpen) {
+        if (tour.isSpeedRound) {
+          startSpeedRoundTimer();
+        } else {
+          startNormalTimer();
+        }
+      }
+    }
+
+    function closeModal() {
+      stopTimer();
+      activeCardIdx = null;
+      document.getElementById("questionModal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "questionModal") {
+        closeModal();
+      }
+    }
+
+    function toggleModalAnswer() {
+      if (activeCardIdx === null) return;
+      const st = state[currentTour][activeCardIdx];
+      st.showAnswer = !st.showAnswer;
+      renderModalContent();
+    }
+
+    function resolveCard(outcome) {
+      if (activeCardIdx === null) return;
+      const st = state[currentTour][activeCardIdx];
+      if (st.status !== null) return;
+
+      stopTimer();
+      document.getElementById("timerStatus").textContent = "✅ Результат засчитан!";
+      document.getElementById("timerDisplay").className = "timer-display";
+
+      st.status = outcome;
+      st.showAnswer = true;
+
+      if (outcome === "p1") {
+        p1Money += 100;
+        bankMoney -= 100;
+      } else if (outcome === "p2") {
+        p2Money += 100;
+        bankMoney -= 100;
+      } else if (outcome === "p3") {
+        p3Money += 100;
+        bankMoney -= 100;
+      }
+
+      updateScoreboard();
+      renderNav();
+      renderCards();
+      renderModalContent();
+      checkGameEnd();
+    }
+
+    function renderModalContent() {
+      if (activeCardIdx === null) return;
+      const tour = TOURS[currentTour];
+      const card = tour.cards[activeCardIdx];
+      const st = state[currentTour][activeCardIdx];
+
+      const p1Label = document.getElementById("p1Name").value || "Игрок 1";
+      const p2Label = document.getElementById("p2Name").value || "Игрок 2";
+      const p3Label = document.getElementById("p3Name").value || "Игрок 3";
+
+      document.getElementById("modalMeta").textContent = `${tour.ornament} ${tour.title} • Карточка №${activeCardIdx + 1} • Ставка 100 ₽`;
+      document.getElementById("modalQuestionText").textContent = card.q;
+
+      const ansBox = document.getElementById("modalAnswerBox");
+      ansBox.innerHTML = `<strong>Правильный ответ:</strong> ${card.a}`;
+      ansBox.className = `modal-answer ${st.showAnswer ? "visible" : ""}`;
+
+      const actionsEl = document.getElementById("modalActions");
+      if (st.status === null) {
+        actionsEl.innerHTML = `
+          <button class="btn btn-reveal" onclick="toggleModalAnswer()">
+            ${st.showAnswer ? "Скрыть ответ" : "👁 Показать ответ ведущему"}
+          </button>
+          <div class="players-btns">
+            <button class="btn btn-p1" onclick="resolveCard('p1')">+100 ₽ → ${p1Label}</button>
+            <button class="btn btn-p2" onclick="resolveCard('p2')">+100 ₽ → ${p2Label}</button>
+            <button class="btn btn-p3" onclick="resolveCard('p3')">+100 ₽ → ${p3Label}</button>
+          </div>
+          <button class="btn btn-fail" onclick="resolveCard('bank')">Неверно (оставить 100 ₽ в банке)</button>
+        `;
+      } else {
+        let msg = "🏦 100 ₽ остались в новогоднем банке";
+        if (st.status === "p1") msg = `🎉 +100 ₽ забирает ${p1Label}!`;
+        if (st.status === "p2") msg = `🎉 +100 ₽ забирает ${p2Label}!`;
+        if (st.status === "p3") msg = `🎉 +100 ₽ забирает ${p3Label}!`;
+
+        actionsEl.innerHTML = `
+          <div class="modal-result-banner">${msg}</div>
+          <button class="btn btn-reveal" onclick="closeModal()">Вернуться к карточкам тура</button>
+        `;
+      }
+    }
+
+    function updateScoreboard() {
+      document.getElementById("p1Score").textContent = `${p1Money} ₽`;
+      document.getElementById("p2Score").textContent = `${p2Money} ₽`;
+      document.getElementById("p3Score").textContent = `${p3Money} ₽`;
+      document.getElementById("bankScore").textContent = `${bankMoney} ₽`;
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("toursNav");
+      nav.innerHTML = "";
+      TOURS.forEach((tour, idx) => {
+        const allDone = state[idx].every(c => c.status !== null);
+        const btn = document.createElement("button");
+        btn.className = `tour-btn ${idx === currentTour ? "active" : ""} ${allDone ? "completed" : ""}`;
+        btn.textContent = `${tour.ornament} ${tour.title} ${allDone ? "✓" : ""}`;
+        btn.onclick = () => {
+          closeModal();
+          currentTour = idx;
+          renderNav();
+          renderCards();
+        };
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = "";
+      const tour = TOURS[currentTour];
+      const p1Label = document.getElementById("p1Name").value || "Игрок 1";
+      const p2Label = document.getElementById("p2Name").value || "Игрок 2";
+      const p3Label = document.getElementById("p3Name").value || "Игрок 3";
+
+      tour.cards.forEach((card, idx) => {
+        const st = state[currentTour][idx];
+        const el = document.createElement("div");
+        el.className = `game-card ${st.opened ? "opened" : ""} ${st.status ? "done" : ""}`;
+        el.onclick = () => openQuestionModal(idx);
+
+        let bottomInfo = `<div class="card-hint">✨ Нажмите, чтобы открыть вопрос</div>`;
+        if (st.status === "p1") bottomInfo = `<div class="card-done-label">✅ +100 ₽: ${p1Label}</div>`;
+        if (st.status === "p2") bottomInfo = `<div class="card-done-label">✅ +100 ₽: ${p2Label}</div>`;
+        if (st.status === "p3") bottomInfo = `<div class="card-done-label">✅ +100 ₽: ${p3Label}</div>`;
+        if (st.status === "bank") bottomInfo = `<div class="card-done-label">🎁 100 ₽ в банке</div>`;
+
+        el.innerHTML = `
+          <div class="card-ornament">${st.status ? "🎄" : tour.ornament}</div>
+          <div class="card-number">Карточка №${idx + 1}</div>
+          <div class="card-prize">100 ₽</div>
+          ${bottomInfo}
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    function checkGameEnd() {
+      const everythingDone = state.every(tour => tour.every(c => c.status !== null));
+      if (!everythingDone) return;
+
+      const banner = document.getElementById("finalBanner");
+      const title = document.getElementById("winnerTitle");
+      const details = document.getElementById("winnerDetails");
+
+      const players = [
+        { name: document.getElementById("p1Name").value || "Игрок 1", money: p1Money },
+        { name: document.getElementById("p2Name").value || "Игрок 2", money: p2Money },
+        { name: document.getElementById("p3Name").value || "Игрок 3", money: p3Money }
+      ];
+
+      const maxMoney = Math.max(...players.map(p => p.money));
+      const leaders = players.filter(p => p.money === maxMoney);
+
+      banner.classList.add("visible");
+
+      if (leaders.length === 1) {
+        const winner = leaders[0];
+        const total = winner.money + bankMoney;
+        const othersText = players
+          .filter(p => p !== winner)
+          .map(p => `${p.name}: ${p.money} ₽`)
+          .join(", ");
+        title.textContent = `🏆 Победитель игры: ${winner.name}!`;
+        details.textContent = `Заработано за туры: ${winner.money} ₽ + остаток новогоднего банка ${bankMoney} ₽ = Итоговый выигрыш ${total} ₽! (${othersText})`;
+      } else {
+        const leaderNames = leaders.map(l => l.name).join(" и ");
+        title.textContent = `🤝 Ничья между лидерами: ${leaderNames}!`;
+        details.textContent = `Лидеры набрали по ${maxMoney} ₽, а в банке осталось ${bankMoney} ₽. Задайте решающий новогодний вопрос на скорость (например: «Столица Австралии?» — Канберра), чтобы определить обладательницу банка!`;
+      }
+    }
+
+    function resetGame() {
+      closeModal();
+      p1Money = 0;
+      p2Money = 0;
+      p3Money = 0;
+      bankMoney = 1500;
+      currentTour = 0;
+      state = TOURS.map(t => t.cards.map(() => ({ opened: false, status: null, showAnswer: false })));
+      document.getElementById("finalBanner").classList.remove("visible");
+      updateScoreboard();
+      renderNav();
+      renderCards();
+    }
+
+    document.getElementById("p1Name").addEventListener("input", () => {
+      renderCards();
+      renderModalContent();
+    });
+    document.getElementById("p2Name").addEventListener("input", () => {
+      renderCards();
+      renderModalContent();
+    });
+    document.getElementById("p3Name").addEventListener("input", () => {
+      renderCards();
+      renderModalContent();
+    });
+
+    initDecorations();
+    renderNav();
+    renderCards();
+  </script>
+</body>
+</html>
