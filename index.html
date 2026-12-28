@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Новогодний сторублионнер — Банк 1 500 ₽ (ТВ-версия)</title>
+  <title>Новогодний сторублионнер — ТВ-версия</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -33,8 +33,7 @@
         radial-gradient(circle at 50% 0%, #17493c 0%, var(--bg-top) 55%, var(--bg-bottom) 100%);
       color: var(--text);
       min-height: 100vh;
-      /* Центрирование по вертикали и горизонтали + безопасные ТВ-отступы */
-      padding: 28px 48px;
+      padding: 24px 44px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -107,7 +106,7 @@
 
     .container {
       width: 100%;
-      max-width: 1640px;
+      max-width: 1680px;
       position: relative;
       z-index: 2;
       display: flex;
@@ -117,7 +116,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .festive-badge {
@@ -125,29 +124,29 @@
       background: linear-gradient(90deg, var(--ruby-dark), var(--ruby), var(--ruby-dark));
       border: 1.5px solid var(--gold);
       color: var(--gold-bright);
-      padding: 7px 26px;
+      padding: 6px 24px;
       border-radius: 999px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       box-shadow: 0 4px 16px rgba(158, 27, 36, 0.45);
     }
 
     header h1 {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 3.4rem;
+      font-size: 3.1rem;
       font-weight: 700;
       color: var(--gold-bright);
       text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       letter-spacing: 0.02em;
     }
 
     header p {
       color: var(--muted);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 600;
     }
 
@@ -155,18 +154,22 @@
     .scoreboard {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-      margin-bottom: 26px;
+      gap: 20px;
+      margin-bottom: 20px;
     }
 
     .score-box {
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 20px;
-      padding: 18px 20px;
+      padding: 14px 18px;
       text-align: center;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
       transition: transform 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
 
     .score-box.bank {
@@ -182,26 +185,26 @@
       border-radius: 8px;
       color: var(--text);
       font-family: inherit;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       text-align: center;
       width: 95%;
-      margin-bottom: 8px;
-      padding: 5px 8px;
+      margin-bottom: 6px;
+      padding: 4px 8px;
       transition: transform 0.15s ease;
     }
 
     .score-box .label {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       color: var(--gold-bright);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
       font-weight: 800;
     }
 
     .score-box .money {
-      font-size: 2.35rem;
+      font-size: 2.15rem;
       font-weight: 800;
       color: #fff;
     }
@@ -211,55 +214,123 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
 
-    /* Вкладки туров */
-    .tours-nav {
+    /* Управление размером банка (±100 ₽) */
+    .bank-controls {
       display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
+      align-items: center;
       justify-content: center;
-      margin-bottom: 28px;
+      gap: 12px;
+      width: 100%;
     }
 
-    .tour-btn {
+    .bank-step-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s;
+    }
+
+    .bank-step-btn:hover:not(:disabled) {
+      background: var(--gold);
+      color: #2b1804;
+    }
+
+    .bank-step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .bank-subnote {
+      font-size: 0.78rem;
+      color: #fde68a;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Сетка выбора из 10 тем (2 ряда по 5 кнопок) */
+    .topics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .topics-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .topics-counter {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .topic-btn {
       background: var(--surface);
       color: var(--muted);
       border: 2px solid var(--border);
-      padding: 15px 26px;
-      border-radius: 16px;
+      padding: 11px 12px;
+      border-radius: 14px;
       cursor: pointer;
       font-family: inherit;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 0.98rem;
       transition: transform 0.15s ease, background 0.2s, border-color 0.2s;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .tour-btn:hover {
+    .topic-btn:hover {
       border-color: var(--gold);
       color: var(--text);
     }
 
-    .tour-btn.active {
+    .topic-btn.active {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #2b1804;
       border-color: var(--gold-bright);
       box-shadow: 0 4px 16px rgba(246, 201, 89, 0.35);
     }
 
-    .tour-btn.completed {
+    .topic-btn.completed {
       border-color: var(--green);
       color: var(--green);
     }
 
-    .tour-btn.active.completed {
+    .topic-btn.active.completed {
       color: #2b1804;
     }
 
-    /* Сетка карточек */
+    /* Сетка карточек (всегда 3 карточки в выбранной теме) */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
-      margin-bottom: 28px;
+      gap: 28px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 1100px) {
+      .topics-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 960px) {
@@ -269,15 +340,15 @@
     }
 
     @media (max-width: 540px) {
-      .scoreboard { grid-template-columns: 1fr; }
+      .scoreboard, .topics-grid { grid-template-columns: 1fr; }
     }
 
-    /* Праздничная карточка (увеличена для ТВ) */
+    /* Праздничная карточка */
     .game-card {
       width: 100%;
-      height: 430px;
+      height: 380px;
       border-radius: 26px;
-      padding: 30px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -321,68 +392,93 @@
     }
 
     .card-ornament {
-      font-size: 3.4rem;
-      margin-bottom: 12px;
+      font-size: 3.1rem;
+      margin-bottom: 10px;
       filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
     }
 
     .card-number {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 3.5rem;
+      font-size: 3.2rem;
       font-weight: 700;
       color: var(--gold-bright);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .card-prize {
       background: linear-gradient(135deg, var(--ruby), var(--ruby-dark));
       border: 1.5px solid var(--gold);
       color: var(--gold-bright);
-      padding: 10px 26px;
+      padding: 8px 24px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     .card-hint {
-      margin-top: 22px;
-      font-size: 1.1rem;
+      margin-top: 20px;
+      font-size: 1.05rem;
       color: #efe5d1;
       font-weight: 600;
     }
 
     .card-done-label {
-      margin-top: 20px;
-      padding: 11px 22px;
+      margin-top: 18px;
+      padding: 10px 20px;
       border-radius: 14px;
       background: rgba(0, 0, 0, 0.4);
       border: 1.5px solid rgba(246, 201, 89, 0.5);
       color: var(--gold-bright);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
     }
 
-    /* Подсказка управления с пульта внизу экрана */
+    /* Нижняя панель пульта + досрочный финал */
     .tv-remote-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 28px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
       background: rgba(7, 25, 20, 0.85);
       border: 1px solid rgba(246, 201, 89, 0.28);
       border-radius: 16px;
-      padding: 13px 28px;
-      font-size: 1.05rem;
+      padding: 11px 24px;
+      font-size: 0.98rem;
       color: var(--muted);
     }
 
-    .tv-remote-bar span strong {
+    .remote-hints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .remote-hints span strong {
       color: var(--gold-bright);
       background: rgba(246, 201, 89, 0.14);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
-      margin-right: 6px;
+      margin-right: 5px;
+    }
+
+    .finish-now-btn {
+      background: rgba(246, 201, 89, 0.16);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-bright);
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s;
+    }
+
+    .finish-now-btn:hover {
+      background: var(--gold);
+      color: #2b1804;
     }
 
     /* Крупное модальное окно по центру при нажатии на карточку */
@@ -416,7 +512,7 @@
         linear-gradient(165deg, #153e33 0%, #0b221c 100%);
       border: 3px solid var(--gold);
       border-radius: 30px;
-      padding: 40px 48px;
+      padding: 38px 46px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 45px rgba(246, 201, 89, 0.22);
       position: relative;
       animation: popIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.1);
@@ -436,11 +532,11 @@
       gap: 12px;
       border-bottom: 1.5px solid rgba(246, 201, 89, 0.35);
       padding-bottom: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .modal-meta {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
       color: var(--gold-bright);
     }
@@ -468,8 +564,8 @@
       background: rgba(0, 0, 0, 0.38);
       border: 1.5px solid rgba(246, 201, 89, 0.4);
       border-radius: 18px;
-      padding: 16px 26px;
-      margin-bottom: 26px;
+      padding: 14px 24px;
+      margin-bottom: 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -478,13 +574,13 @@
     }
 
     .timer-status {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 600;
       color: #f3e8d2;
     }
 
     .timer-display {
-      font-size: 2.75rem;
+      font-size: 2.65rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--green);
@@ -506,12 +602,12 @@
 
     /* Крупный текст вопроса для чтения с дивана */
     .modal-question {
-      font-size: 2.25rem;
+      font-size: 2.2rem;
       line-height: 1.42;
       font-weight: 700;
       color: #fffdf7;
       text-align: center;
-      margin: 16px 0 28px;
+      margin: 14px 0 26px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
@@ -524,11 +620,11 @@
       background: rgba(8, 28, 22, 0.9);
       border: 1.5px solid rgba(52, 211, 153, 0.55);
       border-radius: 16px;
-      padding: 18px 22px;
-      font-size: 1.3rem;
+      padding: 16px 22px;
+      font-size: 1.25rem;
       line-height: 1.45;
       color: #a7f3d0;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       display: none;
     }
 
@@ -539,7 +635,7 @@
     .modal-actions {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .players-btns {
@@ -555,16 +651,21 @@
     .btn {
       border: none;
       border-radius: 16px;
-      padding: 17px 20px;
+      padding: 16px 20px;
       font-family: inherit;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s ease, filter 0.15s;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       filter: brightness(1.08);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .btn-reveal {
@@ -584,12 +685,12 @@
 
     .modal-result-banner {
       text-align: center;
-      padding: 18px;
+      padding: 16px;
       border-radius: 16px;
       background: rgba(246, 201, 89, 0.2);
       border: 1.5px solid var(--gold);
       color: var(--gold-bright);
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
     }
 
@@ -600,9 +701,9 @@
         linear-gradient(155deg, var(--ruby) 0%, var(--ruby-dark) 100%);
       border: 3px solid var(--gold-bright);
       border-radius: 26px;
-      padding: 36px 32px;
+      padding: 32px 28px;
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
       display: none;
     }
@@ -614,25 +715,25 @@
     .final-banner h2 {
       font-family: "Cormorant Garamond", Georgia, serif;
       color: var(--gold-bright);
-      font-size: 2.6rem;
-      margin-bottom: 12px;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
     }
 
     .final-banner p {
-      font-size: 1.28rem;
+      font-size: 1.22rem;
       line-height: 1.5;
       color: #fff8eb;
     }
 
     .reset-btn {
-      margin-top: 22px;
+      margin-top: 20px;
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #2b1804;
-      padding: 16px 32px;
+      padding: 14px 30px;
       border: none;
       border-radius: 16px;
       font-family: inherit;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.15s ease;
@@ -649,7 +750,7 @@
     <header>
       <div class="festive-badge">❄️ С Новым Годом! • Интеллектуальная игра ❄️</div>
       <h1>🎄 Новогодний сторублионнер</h1>
-      <p>Выбирайте карточку • Верный ответ = +100 ₽ • Остаток банка забирает победитель</p>
+      <p>Выбирайте любую тему • В каждой теме 3 случайные карточки по 100 ₽ • Остаток банка забирает победитель</p>
     </header>
 
     <div class="scoreboard">
@@ -667,24 +768,36 @@
       </div>
       <div class="score-box bank">
         <div class="label">🎁 Новогодний банк</div>
-        <div class="money" id="bankScore">1 500 ₽</div>
+        <div class="bank-controls">
+          <button type="button" class="bank-step-btn" id="bankMinusBtn" onclick="adjustInitialBank(-100)" title="Уменьшить стартовый банк на 100 ₽">−100</button>
+          <div class="money" id="bankScore">1 500 ₽</div>
+          <button type="button" class="bank-step-btn" id="bankPlusBtn" onclick="adjustInitialBank(100)" title="Увеличить стартовый банк на 100 ₽">+100</button>
+        </div>
+        <div class="bank-subnote" id="bankSubnote">Стартовый банк: 1 500 ₽ (до 5 тем)</div>
       </div>
     </div>
 
-    <div class="tours-nav" id="toursNav"></div>
+    <div class="topics-header">
+      <div class="topics-title">📚 Выберите тему раунда (10 тем на выбор):</div>
+      <div class="topics-counter" id="topicsCounter">Разыграно карточек: 0 • Осталось в банке: 1500 ₽</div>
+    </div>
+    <div class="topics-grid" id="topicsGrid"></div>
 
     <div class="cards-grid" id="cardsGrid"></div>
 
     <div class="final-banner" id="finalBanner">
       <h2 id="winnerTitle">🏆 Итоги игры</h2>
       <p id="winnerDetails"></p>
-      <button class="reset-btn" id="resetGameBtn" onclick="resetGame()">Сыграть ещё раз</button>
+      <button class="reset-btn" id="resetGameBtn" onclick="resetGame()">Сыграть ещё раз (перемешать вопросы)</button>
     </div>
 
     <div class="tv-remote-bar">
-      <span><strong>◀ ▲ ▼ ▶</strong> Навигация с пульта</span>
-      <span><strong>OK / Enter</strong> Открыть или выбрать</span>
-      <span><strong>Назад / Esc</strong> Закрыть карточку</span>
+      <div class="remote-hints">
+        <span><strong>◀ ▲ ▼ ▶</strong> Навигация с пульта</span>
+        <span><strong>OK / Enter</strong> Открыть или выбрать</span>
+        <span><strong>Назад / Esc</strong> Закрыть карточку</span>
+      </div>
+      <button type="button" class="finish-now-btn" id="finishEarlyBtn" onclick="showFinalResults(true)">🏁 Подвести итоги</button>
     </div>
   </div>
 
@@ -692,7 +805,7 @@
   <div class="modal-backdrop" id="questionModal" onclick="closeModalOnBackdrop(event)">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-meta" id="modalMeta">Тур 1 • Карточка №1 • 100 ₽</div>
+        <div class="modal-meta" id="modalMeta">Тема 1 • Карточка №1 • 100 ₽</div>
         <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕ Закрыть (Назад)</button>
       </div>
 
@@ -710,12 +823,16 @@
   </div>
 
   <script>
-    const TOURS = [
+    /* 10 тем для выбора:
+       - В каждой обычной теме пул из 6 вопросов, из которых при старте/сбросе случайно выбираются 3.
+       - В теме «География (на время)» 8 заданий (3 буквы для стран, 3 буквы для городов России, столицы и реки),
+         из которых также случайно выбираются 3 карточки на раунд. */
+    const TOPICS = [
       {
-        title: "Тур 1: Русский язык",
+        title: "Русский язык",
         ornament: "📜",
         isSpeedRound: false,
-        cards: [
+        pool: [
           {
             q: "Как правильно сказать: «у обоих сестёр» или «у обеих сестёр»?",
             a: "«У обеих сестёр» (с существительными женского рода употребляется собирательное числительное обеих)."
@@ -727,14 +844,26 @@
           {
             q: "Как называются слова или фразы, которые одинаково читаются слева направо и справа налево (например: «Тонет енот»)?",
             a: "Палиндромы."
+          },
+          {
+            q: "На какой слог падает правильное ударение в слове «звонит»?",
+            a: "На второй слог — звонИт."
+          },
+          {
+            q: "Сколько букв «н» пишется в кратком причастии в предложении: «Задача реше(н/нн)а верно»?",
+            a: "Одна буква «н» (решена — краткое страдательное причастие)."
+          },
+          {
+            q: "Как называется раздел науки о языке, изучающий правила постановки знаков препинания?",
+            a: "Пунктуация."
           }
         ]
       },
       {
-        title: "Тур 2: Биология",
+        title: "Биология",
         ornament: "🌿",
         isSpeedRound: false,
-        cards: [
+        pool: [
           {
             q: "Какой орган в организме человека отвечает за непрерывное перекачивание крови по сосудам?",
             a: "Сердце."
@@ -746,14 +875,26 @@
           {
             q: "Какой зеленый пигмент в листьях растений улавливает солнечный свет и необходим для фотосинтеза?",
             a: "Хлорофилл."
+          },
+          {
+            q: "Сколько камер имеет сердце человека и всех млекопитающих?",
+            a: "Четыре (два предсердия и два желудочка)."
+          },
+          {
+            q: "К какому классу позвоночных животных относятся лягушки, жабы и тритоны?",
+            a: "Земноводные (амфибии)."
+          },
+          {
+            q: "Какой витамин вырабатывается в коже человека под действием солнечного света?",
+            a: "Витамин D."
           }
         ]
       },
       {
-        title: "Тур 3: Химия",
+        title: "Химия",
         ornament: "⚗️",
         isSpeedRound: false,
-        cards: [
+        pool: [
           {
             q: "Какая кислота вырабатывается в желудке человека и помогает переваривать пищу (формула HCl)?",
             a: "Соляная кислота."
@@ -765,14 +906,26 @@
           {
             q: "Как называется самое распространенное на Земле вещество с химической формулой H₂O?",
             a: "Вода (оксид водорода)."
+          },
+          {
+            q: "Какой химический элемент стоит самым первым в Периодической системе Д. И. Менделеева?",
+            a: "Водород (H)."
+          },
+          {
+            q: "Какой металл при комнатной температуре находится в жидком состоянии и используется в медицинских термометрах?",
+            a: "Ртуть (Hg)."
+          },
+          {
+            q: "Какой газ составляет около 78% объема земного воздуха?",
+            a: "Азот (N₂)."
           }
         ]
       },
       {
-        title: "Тур 4: История",
+        title: "История",
         ornament: "👑",
         isSpeedRound: false,
-        cards: [
+        pool: [
           {
             q: "На льду какого озера в 1242 году произошло Ледовое побоище под предводительством Александра Невского?",
             a: "Чудское озеро."
@@ -784,31 +937,219 @@
           {
             q: "В каком городе в 1703 году Пётр I заложил Петропавловскую крепость, ставшую началом новой столицы?",
             a: "Санкт-Петербург."
+          },
+          {
+            q: "Какой русский царь в 1547 году первым в истории России венчался на царство?",
+            a: "Иван IV (Иван Грозный)."
+          },
+          {
+            q: "В каком году произошла Бородинская битва во время Отечественной войны против армии Наполеона?",
+            a: "В 1812 году."
+          },
+          {
+            q: "Кто стал первым в мире космонавтом, совершившим полёт вокруг Земли 12 апреля 1961 года?",
+            a: "Юрий Алексеевич Гагарин."
           }
         ]
       },
       {
-        title: "Тур 5: География (на время)",
-        ornament: "🌍",
-        isSpeedRound: true,
-        cards: [
+        title: "Литература",
+        ornament: "📖",
+        isSpeedRound: false,
+        pool: [
           {
-            q: "За 1 минуту назовите 10 столиц любых государств мира!",
-            a: "Примеры: Москва, Минск, Астана, Пекин, Токио, Париж, Берлин, Рим, Мадрид, Лондон, Вашингтон, Каир, Канберра. (Нью-Йорк, Стамбул и Сидней — не столицы!)"
+            q: "Кто написал повесть «Капитанская дочка», эпиграфом к которой стала пословица «Береги честь смолоду»?",
+            a: "Александр Сергеевич Пушкин."
           },
           {
-            q: "За 1 минуту назовите 10 стран мира на букву «К»!",
-            a: "Примеры: Казахстан, Китай, Канада, Куба, Кипр, Киргизия, Кения, Катар, Камбоджа, Камерун, Колумбия, Коста-Рика, Кувейт."
+            q: "Какой русский баснописец написал басни «Ворона и Лисица», «Стрекоза и Муравей» и «Квартет»?",
+            a: "Иван Андреевич Крылов."
+          },
+          {
+            q: "Как звали главного героя поэмы М. Ю. Лермонтова, сбежавшего из монастыря на волю на три дня и сразившегося с барсом?",
+            a: "Мцыри."
+          },
+          {
+            q: "В какой комедии Н. В. Гоголя чиновники уездного города принимают петербургского юношу Хлестакова за важного проверяющего?",
+            a: "«Ревизор»."
+          },
+          {
+            q: "Как зовут верного пса глухонемого дворника Герасима в одноимённом рассказе И. С. Тургенева?",
+            a: "Муму."
+          },
+          {
+            q: "Кто из русских писателей является автором романа-эпопеи «Война и мир»?",
+            a: "Лев Николаевич Толстой."
+          }
+        ]
+      },
+      {
+        title: "Физика",
+        ornament: "⚡",
+        isSpeedRound: false,
+        pool: [
+          {
+            q: "В каких единицах в Международной системе (СИ) измеряется сила?",
+            a: "В ньютонах (Н)."
+          },
+          {
+            q: "Какой прибор используется для измерения атмосферного давления?",
+            a: "Барометр."
+          },
+          {
+            q: "Что распространяется быстрее: свет или звук?",
+            a: "Свет (около 300 000 км/с против ~340 м/с у звука в воздухе)."
+          },
+          {
+            q: "При какой температуре по шкале Цельсия закипает чистая вода при нормальном атмосферном давлении?",
+            a: "При 100 °C."
+          },
+          {
+            q: "Как называется прибор для измерения силы электрического тока в цепи?",
+            a: "Амперметр."
+          },
+          {
+            q: "Какая сила удерживает планеты на орбитах вокруг Солнца и притягивает все тела к Земле?",
+            a: "Сила всемирного тяготения (гравитация)."
+          }
+        ]
+      },
+      {
+        title: "Математика и логика",
+        ornament: "📐",
+        isSpeedRound: false,
+        pool: [
+          {
+            q: "Чему равна сумма внутренних углов любого треугольника на плоскости?",
+            a: "180 градусов."
+          },
+          {
+            q: "Как называется отрезок, соединяющий две точки окружности и проходящий через её центр?",
+            a: "Диаметр."
+          },
+          {
+            q: "Сколько будет, если число 50 разделить на половину (0,5) и прибавить 10?",
+            a: "110 (50 : 0,5 = 100; 100 + 10 = 110)."
+          },
+          {
+            q: "Как называется прямоугольник, у которого все стороны равны?",
+            a: "Квадрат."
+          },
+          {
+            q: "Чему равен квадратный корень из числа 144?",
+            a: "12."
+          },
+          {
+            q: "В семье у каждого из трёх братьев есть по одной родной сестре. Сколько всего детей в этой семье?",
+            a: "Четверо детей (три брата и одна общая сестра)."
+          }
+        ]
+      },
+      {
+        title: "Космос и астрономия",
+        ornament: "🚀",
+        isSpeedRound: false,
+        pool: [
+          {
+            q: "Какая планета Солнечной системы является самой большой по размеру и массе?",
+            a: "Юпитер."
+          },
+          {
+            q: "Какая планета расположена ближе всех к Солнцу?",
+            a: "Меркурий."
+          },
+          {
+            q: "Как называется наша галактика, в которой находится Солнечная система?",
+            a: "Млечный Путь."
+          },
+          {
+            q: "Какая звезда в Северном полушарии почти не меняет своего положения на небе и всегда указывает направление на север?",
+            a: "Полярная звезда."
+          },
+          {
+            q: "Какую планету называют «Красной планетой» из-за высокого содержания оксида железа в её почве?",
+            a: "Марс."
+          },
+          {
+            q: "Как зовут первую женщину-космонавта в истории, совершившую полёт в космос в 1963 году?",
+            a: "Валентина Владимировна Терешкова."
+          }
+        ]
+      },
+      {
+        title: "Новогодний калейдоскоп",
+        ornament: "🎄",
+        isSpeedRound: false,
+        pool: [
+          {
+            q: "Какой российский город считается официальной родиной Деда Мороза?",
+            a: "Великий Устюг (Вологодская область)."
+          },
+          {
+            q: "Какой российский царь своим указом перенёс празднование Нового года на 1 января с 1700 года?",
+            a: "Пётр I."
+          },
+          {
+            q: "Как называется знаменитый новогодний балет П. И. Чайковского по сказке Э. Т. А. Гофмана?",
+            a: "«Щелкунчик»."
+          },
+          {
+            q: "В какой сказке девочка зимой отправилась в лес за подснежниками и встретила у костра сразу всех братьев-месяцев?",
+            a: "«Двенадцать месяцев» (С. Я. Маршак)."
+          },
+          {
+            q: "Какой цитрусовый фрукт стал главным новогодним символом на праздничном столе в России?",
+            a: "Мандарин."
+          },
+          {
+            q: "Как зовут верного снеговика-помощника Деда Мороза в советских новогодних мультфильмах, который развозит письма?",
+            a: "Снеговик-почтовик."
+          }
+        ]
+      },
+      {
+        title: "География (на время)",
+        ornament: "🌍",
+        isSpeedRound: true,
+        pool: [
+          {
+            q: "За 1 минуту назовите 10 столиц любых государств мира!",
+            a: "Примеры: Москва, Минск, Астана, Пекин, Токио, Париж, Берлин, Рим, Мадрид, Лондон, Вашингтон, Каир, Канберра, Осло, Сеул. (Нью-Йорк, Стамбул и Сидней — не столицы!)"
           },
           {
             q: "За 1 минуту назовите 10 рек России!",
-            a: "Примеры: Волга, Обь, Енисей, Лена, Амур, Иртыш, Дон, Кама, Ока, Печора, Северная Двина, Урал, Ангара, Нева, Москва, Кубань. (Байкал — это озеро!)"
+            a: "Примеры: Волга, Обь, Енисей, Лена, Амур, Иртыш, Дон, Кама, Ока, Печора, Северная Двина, Урал, Ангара, Нева, Москва, Кубань, Вычегда. (Байкал — это озеро!)"
+          },
+          {
+            q: "За 1 минуту назовите 10 стран мира на букву «К»!",
+            a: "Примеры (20+ стран в мире): Казахстан, Китай, Канада, Куба, Кипр, Киргизия (Кыргызстан), Кения, Катар, Камбоджа, Камерун, Колумбия, Коста-Рика, Кувейт, Конго, Корея."
+          },
+          {
+            q: "За 1 минуту назовите 10 стран мира на букву «Б»!",
+            a: "Примеры (17 стран в мире): Беларусь (Белоруссия), Бразилия, Болгария, Бельгия, Боливия, Босния и Герцеговина, Бангладеш, Бахрейн, Багамы, Барбадос, Ботсвана, Бенин, Бруней, Бутан."
+          },
+          {
+            q: "За 1 минуту назовите 10 стран мира на букву «М»!",
+            a: "Примеры (18 стран в мире): Мексика, Монголия, Молдова (Молдавия), Марокко, Мальдивы, Мальта, Монако, Малайзия, Мадагаскар, Мали, Маврикий, Мавритания, Мозамбик, Мьянма."
+          },
+          {
+            q: "За 1 минуту назовите 10 городов России на букву «К»!",
+            a: "Примеры (160 городов в РФ): Казань, Калининград, Краснодар, Красноярск, Курск, Кострома, Кемерово, Киров, Калуга, Курган, Кисловодск, Коломна, Клин, Котлас, Кызыл."
+          },
+          {
+            q: "За 1 минуту назовите 10 городов России на букву «С»!",
+            a: "Примеры (117 городов в РФ): Санкт-Петербург, Самара, Саратов, Сочи, Смоленск, Ставрополь, Сургут, Сыктывкар, Севастополь, Сергиев Посад, Саранск, Сызрань, Северодвинск."
+          },
+          {
+            q: "За 1 минуту назовите 10 городов России на букву «Б»!",
+            a: "Примеры (85 городов в РФ): Барнаул, Белгород, Брянск, Братск, Балашиха, Благовещенск, Бийск, Балаково, Березники, Батайск, Боровичи, Бузулук, Белебей, Бологое."
           }
         ]
       }
     ];
 
-    let currentTour = 0;
+    let initialBank = 1500;
+    let currentTopic = 0;
     let activeCardIdx = null;
     let p1Money = 0;
     let p2Money = 0;
@@ -816,7 +1157,28 @@
     let bankMoney = 1500;
     let timerInterval = null;
 
-    let state = TOURS.map(t => t.cards.map(() => ({ opened: false, status: null, showAnswer: false })));
+    // Для каждой темы при старте/сбросе случайно выбираются 3 карточки из её пула
+    let roundTopics = [];
+    let state = [];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildRandomizedGame() {
+      roundTopics = TOPICS.map(topic => ({
+        title: topic.title,
+        ornament: topic.ornament,
+        isSpeedRound: topic.isSpeedRound,
+        cards: shuffleArray(topic.pool).slice(0, 3)
+      }));
+      state = roundTopics.map(t => t.cards.map(() => ({ opened: false, status: null, showAnswer: false })));
+    }
 
     function initDecorations() {
       const garland = document.getElementById("garland");
@@ -838,6 +1200,33 @@
         flake.style.animationDelay = (-Math.random() * 12) + "s";
         snowLayer.appendChild(flake);
       }
+    }
+
+    function getEarnedTotal() {
+      return p1Money + p2Money + p3Money;
+    }
+
+    function getPlayedCardsCount() {
+      let count = 0;
+      state.forEach(t => t.forEach(c => { if (c.status !== null) count++; }));
+      return count;
+    }
+
+    /* Изменение стартового банка с шагом ±100 ₽ и пересчетом текущего остатка */
+    function adjustInitialBank(delta) {
+      const earned = getEarnedTotal();
+      // Минимальный стартовый банк: не меньше 300 ₽ и не меньше уже заработанной игроками суммы
+      const minAllowed = Math.max(300, earned);
+      const nextInitial = initialBank + delta;
+      if (nextInitial < minAllowed) return;
+
+      initialBank = nextInitial;
+      bankMoney = initialBank - earned;
+      updateScoreboard();
+      if (activeCardIdx !== null) {
+        renderModalContent();
+      }
+      checkGameEnd();
     }
 
     function stopTimer() {
@@ -905,8 +1294,8 @@
 
     function openQuestionModal(cardIdx) {
       activeCardIdx = cardIdx;
-      const tour = TOURS[currentTour];
-      const st = state[currentTour][cardIdx];
+      const topic = roundTopics[currentTopic];
+      const st = state[currentTopic][cardIdx];
       const isFirstOpen = !st.opened;
 
       st.opened = true;
@@ -931,7 +1320,7 @@
         document.getElementById("timerDisplay").className = "timer-display";
         document.getElementById("timerDisplay").textContent = "Готово";
       } else if (isFirstOpen) {
-        if (tour.isSpeedRound) {
+        if (topic.isSpeedRound) {
           startSpeedRoundTimer();
         } else {
           startNormalTimer();
@@ -961,7 +1350,7 @@
 
     function toggleModalAnswer() {
       if (activeCardIdx === null) return;
-      const st = state[currentTour][activeCardIdx];
+      const st = state[currentTopic][activeCardIdx];
       st.showAnswer = !st.showAnswer;
       renderModalContent();
       setTimeout(() => {
@@ -972,8 +1361,13 @@
 
     function resolveCard(outcome) {
       if (activeCardIdx === null) return;
-      const st = state[currentTour][activeCardIdx];
+      const st = state[currentTopic][activeCardIdx];
       if (st.status !== null) return;
+
+      // Если в банке меньше 100 ₽, начисление игроку невозможно — деньги остаются в банке
+      if ((outcome === "p1" || outcome === "p2" || outcome === "p3") && bankMoney < 100) {
+        return;
+      }
 
       stopTimer();
       document.getElementById("timerStatus").textContent = "✅ Результат засчитан!";
@@ -994,7 +1388,7 @@
       }
 
       updateScoreboard();
-      renderNav();
+      renderTopics();
       renderCards();
       renderModalContent();
       checkGameEnd();
@@ -1007,15 +1401,15 @@
 
     function renderModalContent() {
       if (activeCardIdx === null) return;
-      const tour = TOURS[currentTour];
-      const card = tour.cards[activeCardIdx];
-      const st = state[currentTour][activeCardIdx];
+      const topic = roundTopics[currentTopic];
+      const card = topic.cards[activeCardIdx];
+      const st = state[currentTopic][activeCardIdx];
 
       const p1Label = document.getElementById("p1Name").value || "Игрок 1";
       const p2Label = document.getElementById("p2Name").value || "Игрок 2";
       const p3Label = document.getElementById("p3Name").value || "Игрок 3";
 
-      document.getElementById("modalMeta").textContent = `${tour.ornament} ${tour.title} • Карточка №${activeCardIdx + 1} • Ставка 100 ₽`;
+      document.getElementById("modalMeta").textContent = `${topic.ornament} Тема: ${topic.title} • Карточка №${activeCardIdx + 1} • Ставка 100 ₽`;
       document.getElementById("modalQuestionText").textContent = card.q;
 
       const ansBox = document.getElementById("modalAnswerBox");
@@ -1023,66 +1417,84 @@
       ansBox.className = `modal-answer ${st.showAnswer ? "visible" : ""}`;
 
       const actionsEl = document.getElementById("modalActions");
+      const canPay = bankMoney >= 100;
+
       if (st.status === null) {
         actionsEl.innerHTML = `
           <button class="btn btn-reveal" id="btnRevealAnswer" onclick="toggleModalAnswer()">
             ${st.showAnswer ? "Скрыть ответ" : "👁 Показать ответ ведущему"}
           </button>
           <div class="players-btns">
-            <button class="btn btn-p1" onclick="resolveCard('p1')">+100 ₽ → ${p1Label}</button>
-            <button class="btn btn-p2" onclick="resolveCard('p2')">+100 ₽ → ${p2Label}</button>
-            <button class="btn btn-p3" onclick="resolveCard('p3')">+100 ₽ → ${p3Label}</button>
+            <button class="btn btn-p1" ${!canPay ? "disabled" : ""} onclick="resolveCard('p1')">+100 ₽ → ${p1Label}</button>
+            <button class="btn btn-p2" ${!canPay ? "disabled" : ""} onclick="resolveCard('p2')">+100 ₽ → ${p2Label}</button>
+            <button class="btn btn-p3" ${!canPay ? "disabled" : ""} onclick="resolveCard('p3')">+100 ₽ → ${p3Label}</button>
           </div>
-          <button class="btn btn-fail" onclick="resolveCard('bank')">Неверно (оставить 100 ₽ в банке)</button>
+          <button class="btn btn-fail" onclick="resolveCard('bank')">
+            ${canPay ? "Неверно (оставить 100 ₽ в банке)" : "Банк пуст (0 ₽) — завершить карточку"}
+          </button>
         `;
       } else {
         let msg = "🏦 100 ₽ остались в новогоднем банке";
-        if (st.status === "p1") msg = `🎉 +100 ₽ забирает ${p1Label}!`;
-        if (st.status === "p2") msg = `🎉 +100 ₽ забирает ${p2Label}!`;
-        if (st.status === "p3") msg = `🎉 +100 ₽ забирает ${p3Label}!`;
+        if (st.status === "p1") msg = `🎉 +100 ₽ из банка забирает ${p1Label}!`;
+        if (st.status === "p2") msg = `🎉 +100 ₽ из банка забирает ${p2Label}!`;
+        if (st.status === "p3") msg = `🎉 +100 ₽ из банка забирает ${p3Label}!`;
 
         actionsEl.innerHTML = `
           <div class="modal-result-banner">${msg}</div>
-          <button class="btn btn-reveal" id="btnBackToCards" onclick="closeModal()">Вернуться к карточкам тура</button>
+          <button class="btn btn-reveal" id="btnBackToCards" onclick="closeModal()">Вернуться к карточкам темы</button>
         `;
       }
     }
 
-    function updateScoreboard() {
-      document.getElementById("p1Score").textContent = `${p1Money} ₽`;
-      document.getElementById("p2Score").textContent = `${p2Money} ₽`;
-      document.getElementById("p3Score").textContent = `${p3Money} ₽`;
-      document.getElementById("bankScore").textContent = `${bankMoney} ₽`;
+    function formatRub(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
     }
 
-    function renderNav() {
-      const nav = document.getElementById("toursNav");
-      nav.innerHTML = "";
-      TOURS.forEach((tour, idx) => {
+    function updateScoreboard() {
+      document.getElementById("p1Score").textContent = formatRub(p1Money);
+      document.getElementById("p2Score").textContent = formatRub(p2Money);
+      document.getElementById("p3Score").textContent = formatRub(p3Money);
+      document.getElementById("bankScore").textContent = formatRub(bankMoney);
+
+      const minAllowed = Math.max(300, getEarnedTotal());
+      document.getElementById("bankMinusBtn").disabled = initialBank <= minAllowed;
+
+      const maxQuestions = Math.floor(initialBank / 100);
+      const played = getPlayedCardsCount();
+      document.getElementById("bankSubnote").textContent = `Стартовый банк: ${formatRub(initialBank)} (${maxQuestions} вопр. по 100 ₽)`;
+      document.getElementById("topicsCounter").textContent = `Разыграно карточек: ${played} • Остаток банка: ${formatRub(bankMoney)}`;
+    }
+
+    function renderTopics() {
+      const grid = document.getElementById("topicsGrid");
+      grid.innerHTML = "";
+      roundTopics.forEach((topic, idx) => {
         const allDone = state[idx].every(c => c.status !== null);
+        const anyDone = state[idx].some(c => c.status !== null);
         const btn = document.createElement("button");
-        btn.className = `tour-btn ${idx === currentTour ? "active" : ""} ${allDone ? "completed" : ""}`;
-        btn.textContent = `${tour.ornament} ${tour.title} ${allDone ? "✓" : ""}`;
+        btn.type = "button";
+        btn.className = `topic-btn ${idx === currentTopic ? "active" : ""} ${allDone ? "completed" : ""}`;
+        btn.textContent = `${topic.ornament} ${topic.title} ${allDone ? "✓" : anyDone ? "•" : ""}`;
         btn.onclick = () => {
           closeModal();
-          currentTour = idx;
-          renderNav();
+          currentTopic = idx;
+          renderTopics();
           renderCards();
         };
-        nav.appendChild(btn);
+        grid.appendChild(btn);
       });
     }
 
     function renderCards() {
       const grid = document.getElementById("cardsGrid");
       grid.innerHTML = "";
-      const tour = TOURS[currentTour];
+      const topic = roundTopics[currentTopic];
       const p1Label = document.getElementById("p1Name").value || "Игрок 1";
       const p2Label = document.getElementById("p2Name").value || "Игрок 2";
       const p3Label = document.getElementById("p3Name").value || "Игрок 3";
 
-      tour.cards.forEach((card, idx) => {
-        const st = state[currentTour][idx];
+      topic.cards.forEach((card, idx) => {
+        const st = state[currentTopic][idx];
         const btn = document.createElement("button");
         btn.type = "button";
         btn.id = `card-btn-${idx}`;
@@ -1096,7 +1508,7 @@
         if (st.status === "bank") bottomInfo = `<div class="card-done-label">🎁 100 ₽ в банке</div>`;
 
         btn.innerHTML = `
-          <div class="card-ornament">${st.status ? "🎄" : tour.ornament}</div>
+          <div class="card-ornament">${st.status ? "🎄" : topic.ornament}</div>
           <div class="card-number">Карточка №${idx + 1}</div>
           <div class="card-prize">100 ₽</div>
           ${bottomInfo}
@@ -1105,9 +1517,15 @@
       });
     }
 
-    function checkGameEnd() {
-      const everythingDone = state.every(tour => tour.every(c => c.status !== null));
-      if (!everythingDone) return;
+    function showFinalResults(forceShow = false) {
+      const played = getPlayedCardsCount();
+      const targetCards = Math.floor(initialBank / 100);
+      const everythingDone = state.every(t => t.every(c => c.status !== null));
+
+      // Автоматически открываем финал, когда разыграно число карточек, соответствующее банку (например, 15 при 1500 ₽), или когда банк опустел
+      if (!forceShow && played < targetCards && bankMoney > 0 && !everythingDone) {
+        return;
+      }
 
       const banner = document.getElementById("finalBanner");
       const title = document.getElementById("winnerTitle");
@@ -1129,15 +1547,19 @@
         const total = winner.money + bankMoney;
         const othersText = players
           .filter(p => p !== winner)
-          .map(p => `${p.name}: ${p.money} ₽`)
+          .map(p => `${p.name}: ${formatRub(p.money)}`)
           .join(", ");
         title.textContent = `🏆 Победитель игры: ${winner.name}!`;
-        details.textContent = `Заработано за туры: ${winner.money} ₽ + остаток новогоднего банка ${bankMoney} ₽ = Итоговый выигрыш ${total} ₽! (${othersText})`;
+        details.textContent = `Заработано за игру: ${formatRub(winner.money)} + остаток новогоднего банка ${formatRub(bankMoney)} = Итоговый выигрыш ${formatRub(total)}! (${othersText})`;
       } else {
         const leaderNames = leaders.map(l => l.name).join(" и ");
         title.textContent = `🤝 Ничья между лидерами: ${leaderNames}!`;
-        details.textContent = `Лидеры набрали по ${maxMoney} ₽, а в банке осталось ${bankMoney} ₽. Задайте решающий новогодний вопрос на скорость (например: «Столица Австралии?» — Канберра), чтобы определить обладательницу банка!`;
+        details.textContent = `Лидеры набрали по ${formatRub(maxMoney)}, а в банке осталось ${formatRub(bankMoney)}. Задайте решающий новогодний вопрос на скорость (например: «Столица Австралии?» — Канберра), чтобы определить обладательницу банка!`;
       }
+    }
+
+    function checkGameEnd() {
+      showFinalResults(false);
     }
 
     function resetGame() {
@@ -1145,12 +1567,12 @@
       p1Money = 0;
       p2Money = 0;
       p3Money = 0;
-      bankMoney = 1500;
-      currentTour = 0;
-      state = TOURS.map(t => t.cards.map(() => ({ opened: false, status: null, showAnswer: false })));
+      bankMoney = initialBank;
+      currentTopic = 0;
+      buildRandomizedGame();
       document.getElementById("finalBanner").classList.remove("visible");
       updateScoreboard();
-      renderNav();
+      renderTopics();
       renderCards();
       setTimeout(() => {
         const firstCard = document.getElementById("card-btn-0");
@@ -1265,7 +1687,9 @@
     });
 
     initDecorations();
-    renderNav();
+    buildRandomizedGame();
+    updateScoreboard();
+    renderTopics();
     renderCards();
 
     window.addEventListener("DOMContentLoaded", () => {
