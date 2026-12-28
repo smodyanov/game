@@ -434,13 +434,13 @@
       font-weight: 700;
     }
 
-    /* Нижняя панель пульта + досрочный финал */
+    /* Нижняя панель пульта + звук + досрочный финал */
     .tv-remote-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       background: rgba(7, 25, 20, 0.85);
       border: 1px solid rgba(246, 201, 89, 0.28);
       border-radius: 16px;
@@ -452,7 +452,7 @@
     .remote-hints {
       display: flex;
       flex-wrap: wrap;
-      gap: 22px;
+      gap: 20px;
     }
 
     .remote-hints span strong {
@@ -463,11 +463,19 @@
       margin-right: 5px;
     }
 
-    .finish-now-btn {
+    .bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .finish-now-btn,
+    .sound-toggle-btn {
       background: rgba(246, 201, 89, 0.16);
       border: 1.5px solid var(--gold);
       color: var(--gold-bright);
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 10px;
       font-family: inherit;
       font-size: 0.95rem;
@@ -476,7 +484,14 @@
       transition: transform 0.15s ease, background 0.15s;
     }
 
-    .finish-now-btn:hover {
+    .sound-toggle-btn.muted {
+      border-color: rgba(255, 255, 255, 0.3);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .finish-now-btn:hover,
+    .sound-toggle-btn:hover {
       background: var(--gold);
       color: #2b1804;
     }
@@ -773,13 +788,13 @@
           <div class="money" id="bankScore">1 500 ₽</div>
           <button type="button" class="bank-step-btn" id="bankPlusBtn" onclick="adjustInitialBank(100)" title="Увеличить стартовый банк на 100 ₽">+100</button>
         </div>
-        <div class="bank-subnote" id="bankSubnote">Стартовый банк: 1 500 ₽ (до 5 тем)</div>
+        <div class="bank-subnote" id="bankSubnote">Стартовый банк: 1 500 ₽ (15 вопр. по 100 ₽)</div>
       </div>
     </div>
 
     <div class="topics-header">
       <div class="topics-title">📚 Выберите тему раунда (10 тем на выбор):</div>
-      <div class="topics-counter" id="topicsCounter">Разыграно карточек: 0 • Осталось в банке: 1500 ₽</div>
+      <div class="topics-counter" id="topicsCounter">Разыграно карточек: 0 • Остаток банка: 1 500 ₽</div>
     </div>
     <div class="topics-grid" id="topicsGrid"></div>
 
@@ -797,7 +812,10 @@
         <span><strong>OK / Enter</strong> Открыть или выбрать</span>
         <span><strong>Назад / Esc</strong> Закрыть карточку</span>
       </div>
-      <button type="button" class="finish-now-btn" id="finishEarlyBtn" onclick="showFinalResults(true)">🏁 Подвести итоги</button>
+      <div class="bar-actions">
+        <button type="button" class="sound-toggle-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 Звук: ВКЛ</button>
+        <button type="button" class="finish-now-btn" id="finishEarlyBtn" onclick="showFinalResults(true)">🏁 Подвести итоги</button>
+      </div>
     </div>
   </div>
 
@@ -823,6 +841,105 @@
   </div>
 
   <script>
+    /* Встроенный синтезатор звуков (Web Audio API) — работает на ТВ без внешних MP3 */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = "sine", startOffset = 0, gainVal = 0.16) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playSound(effect) {
+      if (!soundEnabled) return;
+      switch (effect) {
+        case "open":
+          // Новогодний перезвон при открытии карточки
+          playTone(880, 0.18, "sine", 0, 0.14);
+          playTone(1318.5, 0.28, "sine", 0.09, 0.14);
+          break;
+        case "tick":
+          // Тиканье на последних секундах
+          playTone(760, 0.07, "triangle", 0, 0.11);
+          break;
+        case "startGo":
+          // Старт минуты в 5-м раунде
+          playTone(587.33, 0.14, "triangle", 0, 0.16);
+          playTone(880, 0.28, "triangle", 0.12, 0.18);
+          break;
+        case "timeout":
+          // Гонг по истечении таймера
+          playTone(392, 0.28, "sawtooth", 0, 0.13);
+          playTone(329.63, 0.45, "sawtooth", 0.22, 0.13);
+          break;
+        case "win":
+          // Победный аккорд (+100 ₽ игроку)
+          playTone(523.25, 0.16, "triangle", 0, 0.16);
+          playTone(659.25, 0.16, "triangle", 0.1, 0.16);
+          playTone(783.99, 0.16, "triangle", 0.2, 0.16);
+          playTone(1046.5, 0.38, "triangle", 0.3, 0.18);
+          break;
+        case "bank":
+          // Мягкий низкий тон (деньги остаются в банке)
+          playTone(330, 0.18, "sine", 0, 0.14);
+          playTone(261.63, 0.3, "sine", 0.14, 0.14);
+          break;
+        case "finale":
+          // Праздничная фанфара в финале игры
+          playTone(523.25, 0.16, "triangle", 0, 0.16);
+          playTone(659.25, 0.16, "triangle", 0.12, 0.16);
+          playTone(783.99, 0.16, "triangle", 0.24, 0.16);
+          playTone(1046.5, 0.24, "triangle", 0.36, 0.18);
+          playTone(783.99, 0.16, "triangle", 0.54, 0.15);
+          playTone(1046.5, 0.5, "triangle", 0.68, 0.2);
+          break;
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("soundToggleBtn");
+      if (soundEnabled) {
+        btn.textContent = "🔊 Звук: ВКЛ";
+        btn.classList.remove("muted");
+        playSound("open");
+      } else {
+        btn.textContent = "🔇 Звук: ВЫКЛ";
+        btn.classList.add("muted");
+      }
+    }
+
     /* 10 тем для выбора:
        - В каждой обычной теме пул из 6 вопросов, из которых при старте/сбросе случайно выбираются 3.
        - В теме «География (на время)» 8 заданий (3 буквы для стран, 3 буквы для городов России, столицы и реки),
@@ -1157,7 +1274,6 @@
     let bankMoney = 1500;
     let timerInterval = null;
 
-    // Для каждой темы при старте/сбросе случайно выбираются 3 карточки из её пула
     let roundTopics = [];
     let state = [];
 
@@ -1212,10 +1328,8 @@
       return count;
     }
 
-    /* Изменение стартового банка с шагом ±100 ₽ и пересчетом текущего остатка */
     function adjustInitialBank(delta) {
       const earned = getEarnedTotal();
-      // Минимальный стартовый банк: не меньше 300 ₽ и не меньше уже заработанной игроками суммы
       const minAllowed = Math.max(300, earned);
       const nextInitial = initialBank + delta;
       if (nextInitial < minAllowed) return;
@@ -1248,11 +1362,15 @@
       timerInterval = setInterval(() => {
         sec--;
         displayEl.textContent = `00:${sec < 10 ? "0" + sec : sec}`;
-        if (sec <= 5 && sec > 0) displayEl.classList.add("danger");
+        if (sec <= 5 && sec > 0) {
+          displayEl.classList.add("danger");
+          playSound("tick");
+        }
         if (sec <= 0) {
           stopTimer();
           statusEl.textContent = "⏰ Время вышло!";
           displayEl.textContent = "00:00";
+          playSound("timeout");
         }
       }, 1000);
     }
@@ -1271,8 +1389,10 @@
         prep--;
         if (prep > 0) {
           displayEl.textContent = `${prep} сек`;
+          playSound("tick");
         } else {
           clearInterval(timerInterval);
+          playSound("startGo");
           let sec = 60;
           displayEl.className = "timer-display";
           statusEl.textContent = "🔥 Время пошло! Называйте 10 вариантов:";
@@ -1281,11 +1401,15 @@
           timerInterval = setInterval(() => {
             sec--;
             displayEl.textContent = `00:${sec < 10 ? "0" + sec : sec}`;
-            if (sec <= 10 && sec > 0) displayEl.classList.add("danger");
+            if (sec <= 10 && sec > 0) {
+              displayEl.classList.add("danger");
+              playSound("tick");
+            }
             if (sec <= 0) {
               stopTimer();
               statusEl.textContent = "⏰ Стоп! 1 минута истекла!";
               displayEl.textContent = "00:00";
+              playSound("timeout");
             }
           }, 1000);
         }
@@ -1303,6 +1427,7 @@
       renderModalContent();
 
       document.getElementById("questionModal").classList.add("open");
+      playSound("open");
 
       setTimeout(() => {
         const revealBtn = document.getElementById("btnRevealAnswer");
@@ -1364,7 +1489,6 @@
       const st = state[currentTopic][activeCardIdx];
       if (st.status !== null) return;
 
-      // Если в банке меньше 100 ₽, начисление игроку невозможно — деньги остаются в банке
       if ((outcome === "p1" || outcome === "p2" || outcome === "p3") && bankMoney < 100) {
         return;
       }
@@ -1379,12 +1503,17 @@
       if (outcome === "p1") {
         p1Money += 100;
         bankMoney -= 100;
+        playSound("win");
       } else if (outcome === "p2") {
         p2Money += 100;
         bankMoney -= 100;
+        playSound("win");
       } else if (outcome === "p3") {
         p3Money += 100;
         bankMoney -= 100;
+        playSound("win");
+      } else {
+        playSound("bank");
       }
 
       updateScoreboard();
@@ -1522,12 +1651,12 @@
       const targetCards = Math.floor(initialBank / 100);
       const everythingDone = state.every(t => t.every(c => c.status !== null));
 
-      // Автоматически открываем финал, когда разыграно число карточек, соответствующее банку (например, 15 при 1500 ₽), или когда банк опустел
       if (!forceShow && played < targetCards && bankMoney > 0 && !everythingDone) {
         return;
       }
 
       const banner = document.getElementById("finalBanner");
+      const wasAlreadyVisible = banner.classList.contains("visible");
       const title = document.getElementById("winnerTitle");
       const details = document.getElementById("winnerDetails");
 
@@ -1541,6 +1670,9 @@
       const leaders = players.filter(p => p.money === maxMoney);
 
       banner.classList.add("visible");
+      if (!wasAlreadyVisible) {
+        setTimeout(() => playSound("finale"), 350);
+      }
 
       if (leaders.length === 1) {
         const winner = leaders[0];
@@ -1574,6 +1706,7 @@
       updateScoreboard();
       renderTopics();
       renderCards();
+      playSound("open");
       setTimeout(() => {
         const firstCard = document.getElementById("card-btn-0");
         if (firstCard) firstCard.focus();
