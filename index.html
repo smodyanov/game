@@ -1142,6 +1142,7 @@
       updateScoreboard();
       renderTopics();
       renderCards();
+
       setTimeout(() => {
         if (document.activeElement && document.activeElement.blur) {
           document.activeElement.blur();
@@ -1437,7 +1438,7 @@
     }
 
      function renderCards() {
-     const grid = document.getElementById("cardsGrid");
+      const grid = document.getElementById("cardsGrid");
       grid.innerHTML = "";
       const topic = roundTopics[currentTopic];
       const total = topic.cards.length;
@@ -1451,11 +1452,9 @@
         grid.classList.add("cols-2");
       } else if (total === 5) {
         grid.classList.add("cols-3");
-        grid.classList.add("center-last");
       } else {
         grid.classList.add("cols-3");
       }
-
 
       topic.cards.forEach((card, idx) => {
         const st = state[currentTopic][idx];
@@ -1632,7 +1631,7 @@
       }
     });
 
-   initDecorations();
+  initDecorations();
     buildRandomizedGame();
     renderScoreboard();
     updateScoreboard();
