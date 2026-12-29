@@ -108,14 +108,14 @@
     }
 
      .container {
-      width: 100%;
+       width: 100%;
       max-width: 1680px;
       height: 100%;
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: center;
       gap: 0;
       transition: zoom 0.2s ease;
     }
@@ -295,24 +295,23 @@
 
   .topics-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 10px;
       flex-shrink: 0;
-      align-content: start;
-      align-items: start;
+      width: 100%;
     }
 
     .topic-btn {
       background: var(--surface);
       color: var(--muted);
       border: 1.5px solid var(--border);
-      padding: 6px 8px;
+      padding: 8px 6px;
       border-radius: 11px;
       cursor: pointer;
       font-family: inherit;
       font-weight: 700;
-      font-size: clamp(0.7rem, 0.86vw, 0.86rem);
+      font-size: clamp(0.74rem, 0.9vw, 0.92rem);
       transition: transform 0.15s ease, background 0.2s, border-color 0.2s;
       text-align: center;
       white-space: nowrap;
@@ -321,6 +320,8 @@
       height: auto;
       min-height: 0;
       line-height: 1.2;
+      width: 100%;
+      min-width: 0;
     }
     .topic-btn:hover {
       border-color: var(--gold);
@@ -345,25 +346,29 @@
 
      .cards-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 10px;
-      flex: 0 0 auto;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 12px;
+      flex: 0 1 auto;
       min-height: 0;
-      align-content: start;
+      align-content: center;
       grid-auto-rows: auto;
     }
 
-    .cards-grid.rows-2 {
-      grid-template-columns: repeat(3, 1fr);
+    .cards-grid.cols-1 { grid-template-columns: 1fr; }
+    .cards-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .cards-grid.center-last {
+      justify-content: center;
     }
 
     .game-card {
       width: 100%;
       height: auto;
-      min-height: clamp(120px, 18vh, 220px);
+      min-height: clamp(170px, 26vh, 300px);
       border-radius: 20px;
-      padding: 10px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -816,9 +821,11 @@
       html, body { height: auto; overflow-y: auto; }
       .scoreboard { grid-template-columns: repeat(2, 1fr); }
       .topics-grid { grid-template-columns: repeat(2, 1fr); }
-      .cards-grid { grid-template-columns: 1fr; }
-      .cards-grid.rows-2 { grid-template-columns: 1fr; }
-      .game-card { min-height: clamp(110px, 22vh, 180px); }
+      .cards-grid,
+      .cards-grid.cols-1,
+      .cards-grid.cols-2,
+      .cards-grid.cols-3 { grid-template-columns: 1fr; }
+      .game-card { min-height: clamp(120px, 22vh, 200px); }
     }
   </style>
 </head>
@@ -1424,17 +1431,25 @@
     }
 
      function renderCards() {
-      const grid = document.getElementById("cardsGrid");
+     const grid = document.getElementById("cardsGrid");
       grid.innerHTML = "";
       const topic = roundTopics[currentTopic];
       const total = topic.cards.length;
 
-      grid.classList.toggle("rows-2", total > 3);
+      grid.classList.remove("cols-1", "cols-2", "cols-3", "center-last", "rows-2");
+      grid.style.gridTemplateColumns = "";
+
       if (total <= 3) {
-        grid.style.gridTemplateColumns = `repeat(${total}, 1fr)`;
+        grid.classList.add(`cols-${total}`);
+      } else if (total === 4) {
+        grid.classList.add("cols-2");
+      } else if (total === 5) {
+        grid.classList.add("cols-3");
+        grid.classList.add("center-last");
       } else {
-        grid.style.gridTemplateColumns = "repeat(3, 1fr)";
+        grid.classList.add("cols-3");
       }
+
 
       topic.cards.forEach((card, idx) => {
         const st = state[currentTopic][idx];
