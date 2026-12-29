@@ -107,8 +107,8 @@
       to { transform: translateY(105vh) rotate(360deg); }
     }
 
-     .container {
-       width: 100%;
+    .container {
+      width: 100%;
       max-width: 1680px;
       height: 100%;
       position: relative;
@@ -169,7 +169,7 @@
     .scoreboard {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
       flex-shrink: 0;
     }
@@ -178,7 +178,7 @@
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 7px 10px;
+      padding: 6px 6px;
       text-align: center;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
       transition: transform 0.15s ease;
@@ -187,6 +187,7 @@
       justify-content: center;
       align-items: center;
       min-width: 0;
+      overflow: hidden;
     }
 
     .score-box.bank {
@@ -202,29 +203,35 @@
       border-radius: 8px;
       color: var(--text);
       font-family: inherit;
-      font-size: clamp(0.78rem, 0.95vw, 0.98rem);
+      font-size: clamp(0.72rem, 0.88vw, 0.92rem);
       font-weight: 700;
       text-align: center;
       width: 95%;
       margin-bottom: 3px;
-      padding: 2px 4px;
+      padding: 2px 2px;
       transition: transform 0.15s ease;
       min-width: 0;
     }
 
     .score-box .label {
-      font-size: clamp(0.64rem, 0.8vw, 0.82rem);
+      font-size: clamp(0.58rem, 0.72vw, 0.76rem);
       color: var(--gold-bright);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-bottom: 1px;
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
     .score-box .money {
-      font-size: clamp(1.1rem, 1.7vw, 1.7rem);
+      font-size: clamp(0.95rem, 1.35vw, 1.5rem);
       font-weight: 800;
       color: #fff;
+      white-space: nowrap;
+      line-height: 1.1;
     }
 
     .score-box.bank .money {
@@ -236,7 +243,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       width: 100%;
     }
 
@@ -245,9 +252,9 @@
       border: 1.5px solid var(--gold);
       color: var(--gold-bright);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: clamp(0.62rem, 0.74vw, 0.78rem);
       font-weight: 800;
-      padding: 3px 7px;
+      padding: 2px 5px;
       border-radius: 7px;
       cursor: pointer;
       transition: transform 0.15s ease, background 0.15s;
@@ -293,7 +300,7 @@
       color: var(--muted);
     }
 
-  .topics-grid {
+    .topics-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 6px;
@@ -329,6 +336,7 @@
       word-break: break-word;
       hyphens: auto;
     }
+
     .topic-btn:hover {
       border-color: var(--gold);
       color: var(--text);
@@ -350,7 +358,7 @@
       color: #2b1804;
     }
 
-     .cards-grid {
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
@@ -359,20 +367,18 @@
       min-height: 0;
       align-content: center;
       grid-auto-rows: auto;
+      justify-content: center;
     }
 
     .cards-grid.cols-1 { grid-template-columns: 1fr; }
     .cards-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cards-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-    .cards-grid.center-last {
-      justify-content: center;
-    }
-
     .game-card {
       width: 100%;
       height: auto;
       min-height: clamp(170px, 26vh, 300px);
+      max-height: clamp(170px, 26vh, 300px);
       border-radius: 20px;
       padding: 14px;
       display: flex;
@@ -391,6 +397,7 @@
       border: 2px solid var(--gold);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
     }
+
     .game-card::before {
       content: "";
       position: absolute;
@@ -475,6 +482,22 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    .cards-grid.center-last {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .cards-grid.center-last .game-card {
+      grid-column: span 2;
+    }
+
+    .cards-grid.center-last .game-card:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+
+    .cards-grid.center-last .game-card:nth-child(5) {
+      grid-column: 4 / span 2;
     }
 
     .tv-remote-bar {
@@ -822,7 +845,7 @@
       transition: transform 0.15s ease;
     }
 
-      @media (max-width: 680px) {
+    @media (max-width: 680px) {
       body { padding: 12px; justify-content: flex-start; overflow-y: auto; height: auto; min-height: 100vh; }
       html, body { height: auto; overflow-y: auto; }
       .scoreboard { grid-template-columns: repeat(2, 1fr); }
@@ -831,7 +854,11 @@
       .cards-grid.cols-1,
       .cards-grid.cols-2,
       .cards-grid.cols-3 { grid-template-columns: 1fr; }
-      .game-card { min-height: clamp(120px, 22vh, 200px); }
+      .cards-grid.center-last { grid-template-columns: 1fr; }
+      .cards-grid.center-last .game-card,
+      .cards-grid.center-last .game-card:nth-child(4),
+      .cards-grid.center-last .game-card:nth-child(5) { grid-column: auto; }
+      .game-card { min-height: clamp(120px, 22vh, 200px); max-height: none; }
     }
   </style>
 </head>
@@ -907,7 +934,7 @@
   </div>
 
   <script>
-        const ZOOM_LEVELS = [1, 0.9, 0.8, 0.7];
+    const ZOOM_LEVELS = [1, 0.9, 0.8, 0.7];
     let zoomIndex = 0;
 
     function applyZoom(z) {
@@ -1028,7 +1055,8 @@
         ]
       }
     ];
-        const PLAYER_COLORS = [
+
+    const PLAYER_COLORS = [
       "#2563eb", "#db2777", "#7c3aed",
       "#059669", "#ea580c", "#0891b2"
     ];
@@ -1138,7 +1166,7 @@
       buildRandomizedGame();
       document.getElementById("finalBanner").classList.remove("visible");
 
-     renderScoreboard();
+      renderScoreboard();
       updateScoreboard();
       renderTopics();
       renderCards();
@@ -1437,7 +1465,7 @@
       });
     }
 
-     function renderCards() {
+    function renderCards() {
       const grid = document.getElementById("cardsGrid");
       grid.innerHTML = "";
       const topic = roundTopics[currentTopic];
@@ -1451,7 +1479,7 @@
       } else if (total === 4) {
         grid.classList.add("cols-2");
       } else if (total === 5) {
-        grid.classList.add("cols-3");
+        grid.classList.add("cols-3", "center-last");
       } else {
         grid.classList.add("cols-3");
       }
@@ -1631,7 +1659,7 @@
       }
     });
 
-  initDecorations();
+    initDecorations();
     buildRandomizedGame();
     renderScoreboard();
     updateScoreboard();
