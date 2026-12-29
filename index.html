@@ -1138,14 +1138,14 @@
       buildRandomizedGame();
       document.getElementById("finalBanner").classList.remove("visible");
 
-      renderScoreboard();
+     renderScoreboard();
       updateScoreboard();
       renderTopics();
       renderCards();
-
       setTimeout(() => {
-        const firstCard = document.getElementById("card-btn-0");
-        if (firstCard) firstCard.focus();
+        if (document.activeElement && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
       }, 40);
     }
 
@@ -1554,8 +1554,9 @@
       renderTopics();
       renderCards();
       setTimeout(() => {
-        const firstCard = document.getElementById("card-btn-0");
-        if (firstCard) firstCard.focus();
+        if (document.activeElement && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
       }, 40);
     }
 
@@ -1631,7 +1632,7 @@
       }
     });
 
-    initDecorations();
+   initDecorations();
     buildRandomizedGame();
     renderScoreboard();
     updateScoreboard();
@@ -1639,8 +1640,9 @@
     renderCards();
 
     window.addEventListener("DOMContentLoaded", () => {
-      const firstCard = document.getElementById("card-btn-0");
-      if (firstCard) firstCard.focus();
+      if (document.activeElement && document.activeElement.blur) {
+        document.activeElement.blur();
+      }
     });
   </script>
 </body>
