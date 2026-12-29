@@ -333,19 +333,24 @@
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 10px;
       flex: 1 1 auto;
       min-height: 0;
-      max-height: 34vh;
+      max-height: 44vh;
+      align-content: center;
+    }
+
+    .cards-grid.rows-2 {
+      grid-template-rows: repeat(2, 1fr);
     }
 
     .game-card {
       width: 100%;
       height: 100%;
-      min-height: 150px;
+      min-height: 0;
       border-radius: 20px;
-      padding: 14px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -355,7 +360,7 @@
       position: relative;
       font-family: inherit;
       color: var(--text);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s;
       background:
         radial-gradient(circle at top right, rgba(246, 201, 89, 0.18), transparent 60%),
         linear-gradient(155deg, #16483b 0%, #0b261f 100%);
@@ -384,22 +389,34 @@
     }
 
     .game-card.done {
-      opacity: 0.88;
-      border-color: rgba(246, 201, 89, 0.5);
+      opacity: 1;
+      border-color: var(--green);
+      background:
+        radial-gradient(circle at top, rgba(52, 211, 153, 0.18), transparent 65%),
+        linear-gradient(155deg, #14362e 0%, #0c211c 100%);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(52, 211, 153, 0.35);
     }
 
+    .game-card.done::before {
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .game-card.done .card-ornament { opacity: 0.6; }
+    .game-card.done .card-number { color: #a7f3d0; }
+    .game-card.done .card-prize { opacity: 0.5; }
+
     .card-ornament {
-      font-size: clamp(1.5rem, 2.4vw, 2.4rem);
-      margin-bottom: 4px;
+      font-size: clamp(1.4rem, 2.2vw, 2.2rem);
+      margin-bottom: 3px;
       filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
     }
 
     .card-number {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.4rem, 2.4vw, 2.4rem);
+      font-size: clamp(1.1rem, 1.9vw, 1.9rem);
       font-weight: 700;
       color: var(--gold-bright);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       line-height: 1.05;
     }
 
@@ -407,29 +424,34 @@
       background: linear-gradient(135deg, var(--ruby), var(--ruby-dark));
       border: 1.5px solid var(--gold);
       color: var(--gold-bright);
-      padding: 4px 14px;
+      padding: 3px 12px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: clamp(0.78rem, 0.98vw, 0.98rem);
+      font-size: clamp(0.72rem, 0.9vw, 0.9rem);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     .card-hint {
-      margin-top: 8px;
-      font-size: clamp(0.68rem, 0.84vw, 0.84rem);
+      margin-top: 7px;
+      font-size: clamp(0.62rem, 0.78vw, 0.78rem);
       color: #efe5d1;
       font-weight: 600;
     }
 
     .card-done-label {
-      margin-top: 8px;
+      margin-top: 7px;
       padding: 5px 10px;
       border-radius: 10px;
-      background: rgba(0, 0, 0, 0.4);
-      border: 1.5px solid rgba(246, 201, 89, 0.5);
-      color: var(--gold-bright);
-      font-size: clamp(0.68rem, 0.84vw, 0.84rem);
-      font-weight: 700;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1.5px solid rgba(52, 211, 153, 0.7);
+      color: #a7f3d0;
+      font-size: clamp(0.62rem, 0.78vw, 0.78rem);
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 96%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .tv-remote-bar {
@@ -681,7 +703,7 @@
 
     .players-btns {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 8px;
     }
 
@@ -783,6 +805,7 @@
       .scoreboard { grid-template-columns: repeat(2, 1fr); }
       .topics-grid { grid-template-columns: repeat(2, 1fr); }
       .cards-grid { grid-template-columns: 1fr; max-height: none; }
+      .cards-grid.rows-2 { grid-template-rows: none; }
     }
   </style>
 </head>
@@ -794,7 +817,7 @@
     <header>
       <div class="festive-badge">❄️ С Новым Годом! • Интеллектуальная игра №1 ❄️</div>
       <h1>🎄 Новогодний сторублионер #1</h1>
-      <p>5 тем • 12 вопросов в каждой • В раунде 3 случайные карточки по 100 ₽ • Остаток банка забирает победитель</p>
+      <p>5 тем • 12 вопросов в каждой • Карточек в теме = числу игроков • Банк = 500 ₽ × число игроков</p>
     </header>
 
     <div class="scoreboard" id="scoreboard"></div>
@@ -981,21 +1004,30 @@
     ];
     const PLAYER_DEFAULT_NAMES = ["Игрок 1", "Игрок 2", "Игрок 3", "Игрок 4", "Игрок 5", "Игрок 6"];
 
+    const MIN_PLAYERS = 3;
+    const MAX_PLAYERS = 6;
+    const CARD_VALUE = 100;
+    const BANK_PER_PLAYER = 500;
+
     let playerCount = 3;
-    let players = PLAYER_DEFAULT_NAMES.slice(0, 3).map((name, i) => ({
+    let players = PLAYER_DEFAULT_NAMES.slice(0, playerCount).map((name, i) => ({
       name,
       money: 0,
       color: PLAYER_COLORS[i]
     }));
 
-    let initialBank = 1500;
-    let bankMoney = 1500;
+    let initialBank = playerCount * BANK_PER_PLAYER;
+    let bankMoney = initialBank;
     let currentTopic = 0;
     let activeCardIdx = null;
     let timerInterval = null;
 
     let roundTopics = [];
     let state = [];
+
+    function cardsPerTopic() {
+      return playerCount;
+    }
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -1007,11 +1039,12 @@
     }
 
     function buildRandomizedGame() {
+      const n = cardsPerTopic();
       roundTopics = TOPICS.map(topic => ({
         title: topic.title,
         ornament: topic.ornament,
         isSpeedRound: topic.isSpeedRound,
-        cards: shuffleArray(topic.pool).slice(0, 3)
+        cards: shuffleArray(topic.pool).slice(0, n)
       }));
       state = roundTopics.map(t => t.cards.map(() => ({ opened: false, status: null, showAnswer: false })));
     }
@@ -1051,21 +1084,41 @@
       return count;
     }
 
-    function adjustPlayers(delta) {
-      const next = playerCount + delta;
-      if (next < 2 || next > 6) return;
-      if (next < playerCount) {
-        players = players.slice(0, next);
-      } else {
-        for (let i = playerCount; i < next; i++) {
+    function applyPlayersCount(next) {
+      if (next < MIN_PLAYERS || next > MAX_PLAYERS) return;
+      playerCount = next;
+
+      const oldPlayers = players;
+      players = [];
+      for (let i = 0; i < playerCount; i++) {
+        if (oldPlayers[i]) {
+          players.push({ ...oldPlayers[i], money: 0 });
+        } else {
           players.push({ name: PLAYER_DEFAULT_NAMES[i], money: 0, color: PLAYER_COLORS[i] });
         }
       }
-      playerCount = next;
+
+      initialBank = playerCount * BANK_PER_PLAYER;
+      bankMoney = initialBank;
+      currentTopic = 0;
+
+      closeModal();
+      buildRandomizedGame();
+      document.getElementById("finalBanner").classList.remove("visible");
+
       renderScoreboard();
-      renderCards();
-      renderModalContent();
       updateScoreboard();
+      renderTopics();
+      renderCards();
+
+      setTimeout(() => {
+        const firstCard = document.getElementById("card-btn-0");
+        if (firstCard) firstCard.focus();
+      }, 40);
+    }
+
+    function adjustPlayers(delta) {
+      applyPlayersCount(playerCount + delta);
     }
 
     function renderScoreboard() {
@@ -1113,7 +1166,7 @@
       const minusBtn = document.getElementById("bankMinusBtn");
       if (minusBtn) minusBtn.disabled = initialBank <= minAllowed;
 
-      const maxQuestions = Math.floor(initialBank / 100);
+      const maxQuestions = Math.floor(initialBank / CARD_VALUE);
       const played = getPlayedCardsCount();
       const sub = document.getElementById("bankSubnote");
       if (sub) sub.textContent = `Стартовый банк: ${formatRub(initialBank)} (${maxQuestions} вопр. по 100 ₽)`;
@@ -1123,8 +1176,8 @@
       const pMinus = document.getElementById("playersMinusBtn");
       const pPlus = document.getElementById("playersPlusBtn");
       const pCount = document.getElementById("playersCount");
-      if (pMinus) pMinus.disabled = playerCount <= 2;
-      if (pPlus) pPlus.disabled = playerCount >= 6;
+      if (pMinus) pMinus.disabled = playerCount <= MIN_PLAYERS;
+      if (pPlus) pPlus.disabled = playerCount >= MAX_PLAYERS;
       if (pCount) pCount.textContent = playerCount;
     }
 
@@ -1264,7 +1317,7 @@
       const st = state[currentTopic][activeCardIdx];
       if (st.status !== null) return;
 
-      if (typeof outcome === "number" && bankMoney < 100) return;
+      if (typeof outcome === "number" && bankMoney < CARD_VALUE) return;
 
       stopTimer();
       document.getElementById("timerStatus").textContent = "✅ Результат засчитан!";
@@ -1273,8 +1326,8 @@
       st.showAnswer = true;
 
       if (typeof outcome === "number") {
-        players[outcome].money += 100;
-        bankMoney -= 100;
+        players[outcome].money += CARD_VALUE;
+        bankMoney -= CARD_VALUE;
       }
 
       updateScoreboard();
@@ -1302,7 +1355,7 @@
       ansBox.className = `modal-answer ${st.showAnswer ? "visible" : ""}`;
 
       const actionsEl = document.getElementById("modalActions");
-      const canPay = bankMoney >= 100;
+      const canPay = bankMoney >= CARD_VALUE;
 
       if (st.status === null) {
         let playerButtons = "";
@@ -1355,6 +1408,11 @@
       const grid = document.getElementById("cardsGrid");
       grid.innerHTML = "";
       const topic = roundTopics[currentTopic];
+      const total = topic.cards.length;
+
+      grid.classList.toggle("rows-2", total > 3);
+      grid.style.gridTemplateColumns = `repeat(${Math.min(total, 3)}, 1fr)`;
+
       topic.cards.forEach((card, idx) => {
         const st = state[currentTopic][idx];
         const btn = document.createElement("button");
@@ -1366,12 +1424,12 @@
         let bottomInfo = `<div class="card-hint">✨ Нажмите OK, чтобы открыть вопрос</div>`;
         if (typeof st.status === "number") {
           const p = players[st.status];
-          bottomInfo = `<div class="card-done-label">✅ +100 ₽: ${p.name || "Игрок " + (st.status + 1)}</div>`;
+          bottomInfo = `<div class="card-done-label">✅ +100 ₽ → ${p.name || "Игрок " + (st.status + 1)}</div>`;
         }
-        if (st.status === "bank") bottomInfo = `<div class="card-done-label">🎁 100 ₽ в банке</div>`;
+        if (st.status === "bank") bottomInfo = `<div class="card-done-label">🎁 100 ₽ осталось в банке</div>`;
 
         btn.innerHTML = `
-          <div class="card-ornament">${st.status !== null ? "🎄" : topic.ornament}</div>
+          <div class="card-ornament">${st.status !== null ? "✅" : topic.ornament}</div>
           <div class="card-number">Карточка №${idx + 1}</div>
           <div class="card-prize">100 ₽</div>
           ${bottomInfo}
@@ -1382,7 +1440,7 @@
 
     function showFinalResults(forceShow = false) {
       const played = getPlayedCardsCount();
-      const targetCards = Math.floor(initialBank / 100);
+      const targetCards = Math.floor(initialBank / CARD_VALUE);
       const everythingDone = state.every(t => t.every(c => c.status !== null));
 
       if (!forceShow && played < targetCards && bankMoney > 0 && !everythingDone) return;
@@ -1419,6 +1477,7 @@
     function resetGame() {
       closeModal();
       players.forEach(p => { p.money = 0; });
+      initialBank = playerCount * BANK_PER_PLAYER;
       bankMoney = initialBank;
       currentTopic = 0;
       buildRandomizedGame();
