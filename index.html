@@ -146,15 +146,23 @@
       font-weight: 700;
       color: var(--gold-bright);
       text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
-      margin-bottom: 2px;
+      margin-bottom: 4px;
       letter-spacing: 0.02em;
       line-height: 1.1;
     }
 
-    header p {
+    .rules-line {
       color: var(--muted);
-      font-size: clamp(0.72rem, 0.95vw, 0.92rem);
+      font-size: clamp(0.72rem, 0.95vw, 0.95rem);
       font-weight: 600;
+      line-height: 1.35;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .rules-line .accent {
+      color: var(--gold-bright);
+      font-weight: 700;
     }
 
     .scoreboard {
@@ -817,7 +825,12 @@
     <header>
       <div class="festive-badge">❄️ С Новым Годом! • Интеллектуальная игра №1 ❄️</div>
       <h1>🎄 Новогодний сторублионер #1</h1>
-      <p>5 тем • 12 вопросов в каждой • Карточек в теме = числу игроков • Банк = 500 ₽ × число игроков</p>
+      <p class="rules-line">
+        <span class="accent">Первым</span> тему и вопрос выбирает самый младший участник.
+        Дальше игроки отвечают <span class="accent">по кругу</span> — по одному вопросу, тема любая.
+        В финале <span class="accent">остаток банка</span> автоматически достаётся лидеру,
+        а при ничьей делится <span class="accent">поровну</span>.
+      </p>
     </header>
 
     <div class="scoreboard" id="scoreboard"></div>
@@ -876,7 +889,7 @@
   </div>
 
   <script>
-    const ZOOM_LEVELS = [1, 0.9, 0.8, 0.7];
+        const ZOOM_LEVELS = [1, 0.9, 0.8, 0.7];
     let zoomIndex = 0;
 
     function applyZoom(z) {
@@ -997,8 +1010,7 @@
         ]
       }
     ];
-
-    const PLAYER_COLORS = [
+        const PLAYER_COLORS = [
       "#2563eb", "#db2777", "#7c3aed",
       "#059669", "#ea580c", "#0891b2"
     ];
@@ -1021,6 +1033,7 @@
     let currentTopic = 0;
     let activeCardIdx = null;
     let timerInterval = null;
+    let finalAwarded = false;
 
     let roundTopics = [];
     let state = [];
@@ -1047,6 +1060,7 @@
         cards: shuffleArray(topic.pool).slice(0, n)
       }));
       state = roundTopics.map(t => t.cards.map(() => ({ opened: false, status: null, showAnswer: false })));
+      finalAwarded = false;
     }
 
     function initDecorations() {
@@ -1071,7 +1085,7 @@
     }
 
     function formatRub(num) {
-      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
     }
 
     function getEarnedTotal() {
@@ -1438,12 +1452,36 @@
       });
     }
 
+    function distributeBankToLeaders() {
+      if (finalAwarded) return;
+      const remainder = bankMoney;
+      if (remainder <= 0) {
+        finalAwarded = true;
+        return;
+      }
+
+      const maxMoney = Math.max(...players.map(p => p.money));
+      const leaders = players.filter(p => p.money === maxMoney);
+      const share = Math.floor(remainder / leaders.length);
+      let extra = remainder - share * leaders.length;
+
+      leaders.forEach((leader, idx) => {
+        const add = share + (idx < extra ? 1 : 0);
+        leader.money += add;
+      });
+
+      bankMoney = 0;
+      finalAwarded = true;
+    }
+
     function showFinalResults(forceShow = false) {
       const played = getPlayedCardsCount();
       const targetCards = Math.floor(initialBank / CARD_VALUE);
       const everythingDone = state.every(t => t.every(c => c.status !== null));
 
       if (!forceShow && played < targetCards && bankMoney > 0 && !everythingDone) return;
+
+      distributeBankToLeaders();
 
       const banner = document.getElementById("finalBanner");
       const title = document.getElementById("winnerTitle");
@@ -1452,21 +1490,20 @@
       const maxMoney = Math.max(...players.map(p => p.money));
       const leaders = players.filter(p => p.money === maxMoney);
 
+      updateScoreboard();
+      renderScoreboard();
+      updateScoreboard();
+
       banner.classList.add("visible");
 
       if (leaders.length === 1) {
         const winner = leaders[0];
-        const total = winner.money + bankMoney;
-        const othersText = players
-          .filter(p => p !== winner)
-          .map(p => `${p.name || "Игрок"}: ${formatRub(p.money)}`)
-          .join(", ");
         title.textContent = `🏆 Победитель игры: ${winner.name || "Игрок"}!`;
-        details.textContent = `Заработано за игру: ${formatRub(winner.money)} + остаток новогоднего банка ${formatRub(bankMoney)} = Итоговый выигрыш ${formatRub(total)}!${othersText ? " (" + othersText + ")" : ""}`;
+        details.textContent = `Итоговый выигрыш: ${formatRub(winner.money)} — личный счёт вместе с остатком новогоднего банка.`;
       } else {
-        const leaderNames = leaders.map(l => l.name || "Игрок").join(" и ");
-        title.textContent = `🤝 Ничья между лидерами: ${leaderNames}!`;
-        details.textContent = `Лидеры набрали по ${formatRub(maxMoney)}, а в банке осталось ${formatRub(bankMoney)}.`;
+        const leaderNames = leaders.map(l => l.name || "Игрок").join(", ");
+        title.textContent = `🤝 Ничья: ${leaderNames}!`;
+        details.textContent = `Остаток банка разделён поровну. У каждого из лидеров — по ${formatRub(maxMoney)}.`;
       }
     }
 
